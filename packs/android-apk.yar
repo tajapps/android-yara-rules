@@ -1,6 +1,6 @@
 /*
   Rules that work on a normal APK (scan the APK and the files inside it)
-  17 rules, from https://github.com/alitajbakhsh/android-yara-rules
+  17 rules, from https://github.com/tajapps/android-yara-rules
   License: Detection Rule License (DRL) 1.1. Keep the "author" of a rule when you share it and when you show its matches.
   This file is generated. Edit the files in rules/ instead.
 */

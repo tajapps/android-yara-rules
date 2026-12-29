@@ -11,7 +11,7 @@ Also on the web, with search: https://tajapps.com/research/yara/
 ## Use it
 
 ```bash
-git clone https://github.com/alitajbakhsh/android-yara-rules
+git clone https://github.com/tajapps/android-yara-rules
 cd android-yara-rules
 pip install yara-python
 python3 tools/scan_apk.py suspicious.apk
@@ -23,9 +23,9 @@ With plain YARA, choose the pack for what you have:
 
 | Pack | For |
 |---|---|
-| [`packs/android-all.yar`](https://raw.githubusercontent.com/alitajbakhsh/android-yara-rules/main/packs/android-all.yar) | everything |
-| [`packs/android-apk.yar`](https://raw.githubusercontent.com/alitajbakhsh/android-yara-rules/main/packs/android-apk.yar) | a normal APK: scan the file **and** the files inside it after unzipping |
-| [`packs/android-unpacked.yar`](https://raw.githubusercontent.com/alitajbakhsh/android-yara-rules/main/packs/android-unpacked.yar) | decrypted DEX files and memory dumps |
+| [`packs/android-all.yar`](https://raw.githubusercontent.com/tajapps/android-yara-rules/main/packs/android-all.yar) | everything |
+| [`packs/android-apk.yar`](https://raw.githubusercontent.com/tajapps/android-yara-rules/main/packs/android-apk.yar) | a normal APK: scan the file **and** the files inside it after unzipping |
+| [`packs/android-unpacked.yar`](https://raw.githubusercontent.com/tajapps/android-yara-rules/main/packs/android-unpacked.yar) | decrypted DEX files and memory dumps |
 
 `index.json` holds the same data for tools: name, family, layer, author, reference, sample hash and test result.
 
@@ -75,7 +75,7 @@ Rules of the kind "shared installer" or "shared packer" find a tool that several
 - keep the `author` field when you share a rule, and link to this repository;
 - **show the author when you show a match**, for example `NetAxiom_payload_dex (TAJ APPS)`.
 
-A line you can copy: `YARA rules by TAJ APPS, https://github.com/alitajbakhsh/android-yara-rules, DRL 1.1`
+A line you can copy: `YARA rules by TAJ APPS, https://github.com/tajapps/android-yara-rules, DRL 1.1`
 
 ## Help
 

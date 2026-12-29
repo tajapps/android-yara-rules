@@ -1,6 +1,6 @@
 /*
   Rules for unpacked code: decrypted DEX files and memory
-  11 rules, from https://github.com/alitajbakhsh/android-yara-rules
+  11 rules, from https://github.com/tajapps/android-yara-rules
   License: Detection Rule License (DRL) 1.1. Keep the "author" of a rule when you share it and when you show its matches.
   This file is generated. Edit the files in rules/ instead.
 */
