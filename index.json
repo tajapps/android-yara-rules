@@ -1,0 +1,589 @@
+{
+ "license": "DRL 1.1",
+ "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+ "count": 28,
+ "rules": [
+  {
+   "name": "AccWatcher_loader_dex",
+   "file": "rules/accwatcher/accwatcher.yar",
+   "id": "3868228a-c018-5d92-8c65-d80c6bde0a35",
+   "family": "AccWatcher",
+   "kind": "loader",
+   "layer": "inside",
+   "description": "Loader that opens AccWatcher's main code from a fake PNG (DXV1 marker)",
+   "author": "TAJ APPS",
+   "date": "2026-12-28",
+   "reference": "https://tajapps.com/research/accwatcher.html",
+   "hash": "3f9727afaea497e1e258124190b9184a20b42be03c5d477b37c8b7c5b117f9a5",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 3,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "AccWatcher_payload_dex",
+   "file": "rules/accwatcher/accwatcher.yar",
+   "id": "49df7d5c-829f-5132-9ce4-c3dd0c758871",
+   "family": "AccWatcher",
+   "kind": "RAT",
+   "layer": "unpacked",
+   "description": "AccWatcher Android RAT: decrypted main DEX (code or memory)",
+   "author": "TAJ APPS",
+   "date": "2026-12-28",
+   "reference": "https://tajapps.com/research/accwatcher.html",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 0,
+    "by_hand": 1,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "AccWatcher_watcher",
+   "file": "rules/accwatcher/accwatcher.yar",
+   "id": "50596dec-26ed-570e-b890-f7b7bd11bffe",
+   "family": "AccWatcher",
+   "kind": "helper",
+   "layer": "unpacked",
+   "description": "AccWatcher Android RAT: app-watcher.jar, the shell program that restarts the RAT",
+   "author": "TAJ APPS",
+   "date": "2026-12-28",
+   "reference": "https://tajapps.com/research/accwatcher.html",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 0,
+    "by_hand": 1,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "ArcticRAT_payload_dex",
+   "file": "rules/arcticrat/arcticrat.yar",
+   "id": "311ad242-d6e7-589b-a004-e77f6fde3b08",
+   "family": "ArcticRAT",
+   "kind": "RAT",
+   "layer": "unpacked",
+   "description": "ArcticRAT: unpacked main DEX, by its misspelled command names",
+   "author": "TAJ APPS",
+   "date": "2026-12-28",
+   "reference": "https://tajapps.com/research/arcticrat.html",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "DossierTap_NFC_relay_reader_dex",
+   "file": "rules/dossiertap/dossiertap.yar",
+   "id": "ceec1117-0cb3-552b-a760-b9730f4f8a7c",
+   "family": "DossierTap",
+   "kind": "NFC relay",
+   "layer": "inside",
+   "description": "DossierTap NFC relay reader app (fake BNS / Swiss National Bank build): JSON message names in classes.dex",
+   "author": "TAJ APPS",
+   "date": "2026-12-23",
+   "reference": "https://tajapps.com/research/dossiertap.html",
+   "hash": "14a99cdabda01faa916f4f6b09145da12a07a3ea8b5f05d60caefe7b96a7359b",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "EXNACE_fake_trading_app",
+   "file": "rules/exnace/exnace.yar",
+   "id": "d24bd7c2-07f9-51f1-af85-22c3b13c8a5c",
+   "family": "EXNACE",
+   "kind": "fake app",
+   "layer": "inside",
+   "description": "EXNACE fake crypto and NFT trading app: the com.exnace.notebook code",
+   "author": "TAJ APPS",
+   "date": "2026-12-28",
+   "reference": "https://tajapps.com/research/exnace.html",
+   "hash": "a3b0da477462f9db6c01e5cd618b64b44c52edbd04ed8db73de943bfd796dd23",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "India_AryanAppStore_dropper_apk",
+   "file": "rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar",
+   "id": "a8c9d4e7-d93a-5534-82aa-6d220c73743f",
+   "family": "Fake ICICI and Axis card apps",
+   "kind": "dropper",
+   "layer": "apk",
+   "description": "Original APK of the AryanAppStore dropper (fake Axis Bank app, India): encrypted payload, metadata file and library name in the ZIP",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/fake-icici-axis-card-apps.html",
+   "hash": "4be2e649fa3183be5a0ed6d942ed769d91d1daa90c7845e1df89fb8b12404586",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "India_AryanAppStore_dropper_code",
+   "file": "rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar",
+   "id": "3c76a151-f141-51c8-abc4-25834c5a88e8",
+   "family": "Fake ICICI and Axis card apps",
+   "kind": "dropper",
+   "layer": "inside",
+   "description": "Code of the AryanAppStore dropper (DEX or library)",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/fake-icici-axis-card-apps.html",
+   "hash": "4be2e649fa3183be5a0ed6d942ed769d91d1daa90c7845e1df89fb8b12404586",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "India_Infotech_stealer_dex",
+   "file": "rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar",
+   "id": "2abaa723-baf0-5530-ba03-441de62a81f4",
+   "family": "Fake ICICI and Axis card apps",
+   "kind": "card stealer",
+   "layer": "unpacked",
+   "description": "Card, UPI PIN, SMS and photo stealer delivered by the AryanAppStore dropper (com.google.android.apps.infotech), DEX",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/fake-icici-axis-card-apps.html",
+   "hash": "b4cd1f0db45f29f7d619931db6a7b63b57dbd323d9a326374ca39320a2cdb09b",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 0,
+    "by_hand": 1,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "India_RBL_user_stealer_dex",
+   "file": "rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar",
+   "id": "38e05790-3f7a-5554-aca0-e114d1093999",
+   "family": "Fake ICICI and Axis card apps",
+   "kind": "card stealer",
+   "layer": "unpacked",
+   "description": "Card, SMS and photo stealer com.rbl.user (fake ICICI credit card app): three replaceable Firebase databases, unpacked DEX",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/fake-icici-axis-card-apps.html",
+   "hash": "de3d1dc0ddcf90bbf4b1a72db4d005836c832aef907806bfecd38d6de0ba7083",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "FoxRemote_payload_dex",
+   "file": "rules/foxremote/foxremote.yar",
+   "id": "fc9481df-062d-5d08-b285-cdee6720798a",
+   "family": "FoxRemote",
+   "kind": "RAT",
+   "layer": "unpacked",
+   "description": "FoxRemote payload (Portuguese-language Android RAT): WebSocket C2 service, reverse SSH tunnel to ADB, WebView keylogger",
+   "author": "TAJ APPS",
+   "date": "2026-12-23",
+   "reference": "https://tajapps.com/research/foxremote.html",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 0,
+    "by_hand": 2,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "FoxRemote_dropper_dex",
+   "file": "rules/foxremote/foxremote.yar",
+   "id": "86bbec99-50d7-5fde-b7bd-1b38d4a599c4",
+   "family": "FoxRemote",
+   "kind": "dropper",
+   "layer": "inside",
+   "description": "FoxRemote dropper: decrypts assets/cdb989c9 (AES-GCM) and installs it behind a VPN that cuts Google Play off",
+   "author": "TAJ APPS",
+   "date": "2026-12-23",
+   "reference": "https://tajapps.com/research/foxremote.html",
+   "hash": "bb9563eee83304743a6cc4ac18a64d192c7e0a4c73b8219ae001889ceaa70d3d",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 2,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "GhostBat_Chatee_stealer_dex",
+   "file": "rules/ghostbat-rat/ghostbat-rat.yar",
+   "id": "7bbfff01-cd19-5184-897f-2d3d7505f462",
+   "family": "GhostBat RAT",
+   "kind": "RAT",
+   "layer": "unpacked",
+   "description": "GhostBat RAT, Sketchware build with StringFog key UTF-8 (last stage of the fake mParivahan droppers)",
+   "author": "TAJ APPS",
+   "date": "2026-12-27",
+   "reference": "https://tajapps.com/research/ghostbat-mparivahan.html",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 0,
+    "by_hand": 1,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Fake_mParivahan_dropper_loader_dex",
+   "file": "rules/ghostbat-rat/ghostbat-rat.yar",
+   "id": "91817e3c-75d0-5c8b-9c4a-ee0ed74681c3",
+   "family": "GhostBat RAT",
+   "kind": "dropper",
+   "layer": "unpacked",
+   "description": "First-layer loader of the fake mParivahan droppers (com.mobile.core): installs the hidden app behind a VPN",
+   "author": "TAJ APPS",
+   "date": "2026-12-27",
+   "reference": "https://tajapps.com/research/ghostbat-mparivahan.html",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 7,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "MobileCore_installer_dex",
+   "file": "rules/ghostbat-rat/ghostbat-rat.yar",
+   "id": "61e6d0a8-4eef-5ae7-84f4-eba711e5fc6d",
+   "family": "GhostBat RAT",
+   "kind": "shared installer",
+   "layer": "inside",
+   "description": "com.mobile.core installer: opens the hidden app after the install. Mostly GhostBat RAT behind fake mParivahan and e-Challan apps, also other lures. It does not prove a family",
+   "author": "TAJ APPS",
+   "date": "2026-12-28",
+   "reference": "https://tajapps.com/research/ghostbat-mparivahan.html",
+   "hash": "02d99714641989695fb9888627f4a2b284dd6c22cbe8443ec8e78339c4491c95",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1010,
+    "code_files": 389,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Gigabud_VFixed_dropper_apk",
+   "file": "rules/gigabud/gigabud.yar",
+   "id": "f0ae3958-d155-5b61-9484-e12cf44985b3",
+   "family": "Gigabud",
+   "kind": "dropper",
+   "layer": "apk",
+   "description": "Gigabud dropper wave, December 2026: build marker plus decoy ZIP entry names (scan the APK)",
+   "author": "TAJ APPS",
+   "date": "2026-12-24",
+   "reference": "https://tajapps.com/research/gigabud.html",
+   "hash": "040aa114edb0380dc480867ccd81a762f9547270efa15315a3dba12e35e11a28",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 29,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Gigabud_JGAPKENC_dropper_dex",
+   "file": "rules/gigabud/gigabud.yar",
+   "id": "4342acd8-2ab7-5558-b45e-84889764d1d4",
+   "family": "Gigabud",
+   "kind": "dropper",
+   "layer": "inside",
+   "description": "VPN-blocking dropper with the JGAPKENC container (scan classes.dex)",
+   "author": "TAJ APPS",
+   "date": "2026-12-24",
+   "reference": "https://tajapps.com/research/gigabud.html",
+   "hash": "040aa114edb0380dc480867ccd81a762f9547270efa15315a3dba12e35e11a28",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 29,
+    "code_files": 26,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "KIO_dropper_netshield_keylib",
+   "file": "rules/kio-dropper-kit/kio-dropper-kit.yar",
+   "id": "3af5a1ce-4f7a-58bf-aaa7-53d439fdce3b",
+   "family": "KIO dropper kit",
+   "kind": "dropper",
+   "layer": "inside",
+   "description": "KIO dropper kit: its small native key library (libnsk.so)",
+   "author": "TAJ APPS",
+   "date": "2026-12-28",
+   "reference": "https://tajapps.com/research/kio001.html",
+   "hash": "034d02e9fdcb0ba58ed80440078155db48ebd931ce7c42c5b85c3cf708780439",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 177,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "KIO_dropper_fake_screens",
+   "file": "rules/kio-dropper-kit/kio-dropper-kit.yar",
+   "id": "cb1cd0f8-7a88-5adc-a82c-f77ca3ea3abf",
+   "family": "KIO dropper kit",
+   "kind": "dropper",
+   "layer": "inside",
+   "description": "KIO dropper kit: its fake Google Play, VPN and accessibility screens (HTML)",
+   "author": "TAJ APPS",
+   "date": "2026-12-28",
+   "reference": "https://tajapps.com/research/kio001.html",
+   "hash": "2c07a4e1ffaaf7ae6596a6a3e47c8a56d38f3cd7f40b8d10442e3607a103d727",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 189,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "NetAxiom_payload_dex",
+   "file": "rules/netaxiom/netaxiom.yar",
+   "id": "e5a73cdc-4fd9-5229-a71c-c07f151ad505",
+   "family": "NetAxiom",
+   "kind": "RAT",
+   "layer": "unpacked",
+   "description": "NetAxiom Android RAT (calls itself Veltrix): main DEX of net.axiom.runtime",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/netaxiom.html",
+   "hash": "f470bcf951a8232ee0a84b060f288f9ce6e7513fe73e1fc606339f9cc92adb7c",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 0,
+    "by_hand": 1,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "NetAxiom_payload_apk",
+   "file": "rules/netaxiom/netaxiom.yar",
+   "id": "35e77bb2-d579-578c-b1e9-f08348794899",
+   "family": "NetAxiom",
+   "kind": "RAT",
+   "layer": "unpacked",
+   "description": "NetAxiom Android RAT (calls itself Veltrix): APK that carries the RAT's own server certificate",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/netaxiom.html",
+   "hash": "f470bcf951a8232ee0a84b060f288f9ce6e7513fe73e1fc606339f9cc92adb7c",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 0,
+    "by_hand": 1,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "VPN_installer_nativejavademo_dex",
+   "file": "rules/netaxiom/netaxiom.yar",
+   "id": "12ad9eff-2411-547c-b0eb-7b5ad66476d0",
+   "family": "NetAxiom",
+   "kind": "shared installer",
+   "layer": "unpacked",
+   "description": "Installer seen with NetAxiom: fake Google Play update page, VPN that cuts off Google Play. An installer, not a family",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/netaxiom.html",
+   "hash": "c7e8a3322bfafb474ecb4ee1103f73016ad9c1cae46b668b3f33ff24adffbda9",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Packer_assets_i_loader_dex",
+   "file": "rules/rathat/rathat.yar",
+   "id": "36418c18-e329-533c-82d0-0e20fe13cd0c",
+   "family": "RatHat",
+   "kind": "shared packer",
+   "layer": "inside",
+   "description": "Packer stub that unpacks code from random asset names through an assets_i folder. Shared: seen on RatHat, ArcticRAT and BTMOB RAT. It does not prove a family",
+   "author": "TAJ APPS",
+   "date": "2026-12-28",
+   "reference": "https://tajapps.com/research/rathat.html",
+   "hash": "04c96f9c8b293a412b43cd397f5e279eb033ac0363a338ee2990b623c687143f",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 455,
+    "code_files": 151,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "RatHat_ShellAccWatcher_installer_dex",
+   "file": "rules/rathat/rathat.yar",
+   "id": "8945178a-dbbd-5a7a-9e3f-3f00a66a69d7",
+   "family": "RatHat",
+   "kind": "installer",
+   "layer": "inside",
+   "description": "Installer used by RatHat: shell service that waits until the victim turns accessibility on and reports it",
+   "author": "TAJ APPS",
+   "date": "2026-12-28",
+   "reference": "https://tajapps.com/research/rathat.html",
+   "hash": "0d745d5b0b638d8da2456de2ef4a3527e4c12111a7c013f70139bdffb268cf92",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 82,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Remo_GoldFactory_Android_2026_dex",
+   "file": "rules/remo/remo.yar",
+   "id": "26dc6299-21d5-5ca0-9ae9-e944f5637a4e",
+   "family": "Remo",
+   "kind": "RAT",
+   "layer": "inside",
+   "description": "Remo (GoldFactory) Android banking RAT, 2026 builds: inner DEX after dpt-shell unpacking; config and API strings are stored as bitwise-NOT UTF-16 (U+FFxx) constants",
+   "author": "TAJ APPS",
+   "date": "2026-12-21",
+   "reference": "https://tajapps.com/research/remo.html",
+   "hash": "2ed58052ecdba417e28aa400b1326b64f2d1a2096134db7e39a7fd7a3c3f1be4",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 8,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "TwinGuard_RAT_dex",
+   "file": "rules/twinguard/twinguard.yar",
+   "id": "f38a96c1-b402-5018-9f0c-8640a9d22086",
+   "family": "TwinGuard",
+   "kind": "RAT",
+   "layer": "inside",
+   "description": "TwinGuard Android RAT: makes a second app device owner through the phone's own ADB",
+   "author": "TAJ APPS",
+   "date": "2026-12-27",
+   "reference": "https://tajapps.com/research/twinguard.html",
+   "hash": "a21623c10e493c3afb3ddfaab6d9a935c2dd8f6874ab725c0719979bee78e044",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Ykauyu_RAT_payload_dex",
+   "file": "rules/ykauyu-rat/ykauyu-rat.yar",
+   "id": "ddfac3ba-0643-5d87-9926-e25ca439db31",
+   "family": "Ykauyu RAT",
+   "kind": "RAT",
+   "layer": "inside",
+   "description": "Ykauyu RAT payload (com.yk.manager code base): Socket.IO events, UPI PIN capture, lock-screen credential theft",
+   "author": "TAJ APPS",
+   "date": "2026-12-21",
+   "reference": "https://tajapps.com/research/ykauyu-rat.html",
+   "hash": "b86fe935a1a28b8d6f55f9be3538cf6b353518d9c0bdb55a52f2c536cc289477",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 2,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Ykauyu_RAT_dropper_dex",
+   "file": "rules/ykauyu-rat/ykauyu-rat.yar",
+   "id": "9660d686-a0df-5df0-a836-4b11fe7f5675",
+   "family": "Ykauyu RAT",
+   "kind": "dropper",
+   "layer": "inside",
+   "description": "Ykauyu RAT dropper (com.app.shell): installs assets/raw.apk via PackageInstaller behind a Play services VPN sinkhole",
+   "author": "TAJ APPS",
+   "date": "2026-12-21",
+   "reference": "https://tajapps.com/research/ykauyu-rat.html",
+   "hash": "b86fe935a1a28b8d6f55f9be3538cf6b353518d9c0bdb55a52f2c536cc289477",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 2,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  }
+ ]
+}

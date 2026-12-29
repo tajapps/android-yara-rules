@@ -1,0 +1,87 @@
+# Android YARA rules
+
+Free, open source YARA rules for Android malware. 28 rules for 14 families and kits, written by hand from the code of real samples.
+
+- **Tested.** Every rule ran against 2,801 different Android apps and 1,616 unpacked code files. No rule matched any of the 407 harmless apps among them. The table below shows what each rule matched.
+- **Clear about what to scan.** YARA sees an APK as one compressed file, so many rules find nothing when you scan the APK directly. Each rule says which layer it needs.
+- **Explained.** Every rule links to a public analysis of the malware.
+
+Also on the web, with search: https://tajapps.com/research/yara/
+
+## Use it
+
+```bash
+git clone https://github.com/alitajbakhsh/android-yara-rules
+cd android-yara-rules
+pip install yara-python
+python3 tools/scan_apk.py suspicious.apk
+```
+
+`scan_apk.py` scans the APK and every code file, library, web page and archive inside it, in memory. It runs nothing and writes nothing.
+
+With plain YARA, choose the pack for what you have:
+
+| Pack | For |
+|---|---|
+| [`packs/android-all.yar`](https://raw.githubusercontent.com/alitajbakhsh/android-yara-rules/main/packs/android-all.yar) | everything |
+| [`packs/android-apk.yar`](https://raw.githubusercontent.com/alitajbakhsh/android-yara-rules/main/packs/android-apk.yar) | a normal APK: scan the file **and** the files inside it after unzipping |
+| [`packs/android-unpacked.yar`](https://raw.githubusercontent.com/alitajbakhsh/android-yara-rules/main/packs/android-unpacked.yar) | decrypted DEX files and memory dumps |
+
+`index.json` holds the same data for tools: name, family, layer, author, reference, sample hash and test result.
+
+## The rules
+
+"Matched in our test" counts different files in our test on 2026-12-29. It shows that a rule works, not how common the malware is.
+
+| Family | Rule | Scan | Kind | Matched in our test |
+|---|---|---|---|---|
+| [AccWatcher](rules/accwatcher/accwatcher.yar) | `AccWatcher_loader_dex` | files inside the APK | loader | 3 apps and 1 unpacked code file |
+| [AccWatcher](rules/accwatcher/accwatcher.yar) | `AccWatcher_payload_dex` | unpacked code | RAT | 1 file that we unpacked by hand |
+| [AccWatcher](rules/accwatcher/accwatcher.yar) | `AccWatcher_watcher` | unpacked code | helper | 1 file that we unpacked by hand |
+| [ArcticRAT](rules/arcticrat/arcticrat.yar) | `ArcticRAT_payload_dex` | unpacked code | RAT | 1 app and 1 unpacked code file |
+| [DossierTap](rules/dossiertap/dossiertap.yar) | `DossierTap_NFC_relay_reader_dex` | files inside the APK | NFC relay | 1 app and 1 unpacked code file |
+| [EXNACE](rules/exnace/exnace.yar) | `EXNACE_fake_trading_app` | files inside the APK | fake app | 1 app |
+| [Fake ICICI and Axis card apps](rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar) | `India_AryanAppStore_dropper_apk` | APK file | dropper | 1 app |
+| [Fake ICICI and Axis card apps](rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar) | `India_AryanAppStore_dropper_code` | files inside the APK | dropper | 1 app |
+| [Fake ICICI and Axis card apps](rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar) | `India_Infotech_stealer_dex` | unpacked code | card stealer | 1 file that we unpacked by hand |
+| [Fake ICICI and Axis card apps](rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar) | `India_RBL_user_stealer_dex` | unpacked code | card stealer | 1 unpacked code file |
+| [FoxRemote](rules/foxremote/foxremote.yar) | `FoxRemote_payload_dex` | unpacked code | RAT | 2 files that we unpacked by hand |
+| [FoxRemote](rules/foxremote/foxremote.yar) | `FoxRemote_dropper_dex` | files inside the APK | dropper | 2 apps |
+| [GhostBat RAT](rules/ghostbat-rat/ghostbat-rat.yar) | `GhostBat_Chatee_stealer_dex` | unpacked code | RAT | 1 file that we unpacked by hand |
+| [GhostBat RAT](rules/ghostbat-rat/ghostbat-rat.yar) | `Fake_mParivahan_dropper_loader_dex` | unpacked code | dropper | 7 unpacked code files |
+| [GhostBat RAT](rules/ghostbat-rat/ghostbat-rat.yar) | `MobileCore_installer_dex` | files inside the APK | shared installer | 1,010 apps and 389 unpacked code files |
+| [Gigabud](rules/gigabud/gigabud.yar) | `Gigabud_VFixed_dropper_apk` | APK file | dropper | 29 apps |
+| [Gigabud](rules/gigabud/gigabud.yar) | `Gigabud_JGAPKENC_dropper_dex` | files inside the APK | dropper | 29 apps and 26 unpacked code files |
+| [KIO dropper kit](rules/kio-dropper-kit/kio-dropper-kit.yar) | `KIO_dropper_netshield_keylib` | files inside the APK | dropper | 177 apps |
+| [KIO dropper kit](rules/kio-dropper-kit/kio-dropper-kit.yar) | `KIO_dropper_fake_screens` | files inside the APK | dropper | 189 apps |
+| [NetAxiom](rules/netaxiom/netaxiom.yar) | `NetAxiom_payload_dex` | unpacked code | RAT | 1 file that we unpacked by hand |
+| [NetAxiom](rules/netaxiom/netaxiom.yar) | `NetAxiom_payload_apk` | unpacked code | RAT | 1 file that we unpacked by hand |
+| [NetAxiom](rules/netaxiom/netaxiom.yar) | `VPN_installer_nativejavademo_dex` | unpacked code | shared installer | 1 unpacked code file |
+| [RatHat](rules/rathat/rathat.yar) | `Packer_assets_i_loader_dex` | files inside the APK | shared packer | 455 apps and 151 unpacked code files |
+| [RatHat](rules/rathat/rathat.yar) | `RatHat_ShellAccWatcher_installer_dex` | files inside the APK | installer | 82 apps |
+| [Remo](rules/remo/remo.yar) | `Remo_GoldFactory_Android_2026_dex` | files inside the APK | RAT | 8 apps |
+| [TwinGuard](rules/twinguard/twinguard.yar) | `TwinGuard_RAT_dex` | files inside the APK | RAT | 1 app and 1 unpacked code file |
+| [Ykauyu RAT](rules/ykauyu-rat/ykauyu-rat.yar) | `Ykauyu_RAT_payload_dex` | files inside the APK | RAT | 2 apps |
+| [Ykauyu RAT](rules/ykauyu-rat/ykauyu-rat.yar) | `Ykauyu_RAT_dropper_dex` | files inside the APK | dropper | 2 apps |
+
+**False matches:** None. No rule matched any of the 407 harmless apps in the test: 350 random apps from F-Droid and 57 that we checked ourselves. If you find a wrong match, please tell us.
+
+Rules of the kind "shared installer" or "shared packer" find a tool that several malware families use. They do not prove a family.
+
+## License: free, with credit
+
+[Detection Rule License (DRL) 1.1](LICENSE). You may use, change and share the rules, also in commercial products. In return:
+
+- keep the `author` field when you share a rule, and link to this repository;
+- **show the author when you show a match**, for example `NetAxiom_payload_dex (TAJ APPS)`.
+
+A line you can copy: `YARA rules by TAJ APPS, https://github.com/alitajbakhsh/android-yara-rules, DRL 1.1`
+
+## Help
+
+- A wrong match or a missed sample: open an issue. Please send hashes, never files.
+- Your own rule: see [CONTRIBUTING.md](CONTRIBUTING.md). Your name stays on it.
+
+## Limits
+
+A rule finds what it was written for. New builds can escape it, and no match does not mean that an app is clean. This repository contains no malware.

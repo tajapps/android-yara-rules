@@ -1,0 +1,176 @@
+{
+ "tested": "2026-12-29",
+ "apps": 2801,
+ "ordinary_apps": 407,
+ "code_files": 1616,
+ "rules": {
+  "AccWatcher_loader_dex": {
+   "apps": 3,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "AccWatcher_payload_dex": {
+   "apps": 0,
+   "code_files": 0,
+   "by_hand": 1,
+   "ordinary_apps": 0
+  },
+  "AccWatcher_watcher": {
+   "apps": 0,
+   "code_files": 0,
+   "by_hand": 1,
+   "ordinary_apps": 0
+  },
+  "ArcticRAT_payload_dex": {
+   "apps": 1,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "DossierTap_NFC_relay_reader_dex": {
+   "apps": 1,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "EXNACE_fake_trading_app": {
+   "apps": 1,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Fake_mParivahan_dropper_loader_dex": {
+   "apps": 0,
+   "code_files": 7,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "FoxRemote_dropper_dex": {
+   "apps": 2,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "FoxRemote_payload_dex": {
+   "apps": 0,
+   "code_files": 0,
+   "by_hand": 2,
+   "ordinary_apps": 0
+  },
+  "GhostBat_Chatee_stealer_dex": {
+   "apps": 0,
+   "code_files": 0,
+   "by_hand": 1,
+   "ordinary_apps": 0
+  },
+  "Gigabud_JGAPKENC_dropper_dex": {
+   "apps": 29,
+   "code_files": 26,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Gigabud_VFixed_dropper_apk": {
+   "apps": 29,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "India_AryanAppStore_dropper_apk": {
+   "apps": 1,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "India_AryanAppStore_dropper_code": {
+   "apps": 1,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "India_Infotech_stealer_dex": {
+   "apps": 0,
+   "code_files": 0,
+   "by_hand": 1,
+   "ordinary_apps": 0
+  },
+  "India_RBL_user_stealer_dex": {
+   "apps": 0,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "KIO_dropper_fake_screens": {
+   "apps": 189,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "KIO_dropper_netshield_keylib": {
+   "apps": 177,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "MobileCore_installer_dex": {
+   "apps": 1010,
+   "code_files": 389,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "NetAxiom_payload_apk": {
+   "apps": 0,
+   "code_files": 0,
+   "by_hand": 1,
+   "ordinary_apps": 0
+  },
+  "NetAxiom_payload_dex": {
+   "apps": 0,
+   "code_files": 0,
+   "by_hand": 1,
+   "ordinary_apps": 0
+  },
+  "Packer_assets_i_loader_dex": {
+   "apps": 455,
+   "code_files": 151,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "RatHat_ShellAccWatcher_installer_dex": {
+   "apps": 82,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Remo_GoldFactory_Android_2026_dex": {
+   "apps": 8,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "TwinGuard_RAT_dex": {
+   "apps": 1,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "VPN_installer_nativejavademo_dex": {
+   "apps": 0,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Ykauyu_RAT_dropper_dex": {
+   "apps": 2,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Ykauyu_RAT_payload_dex": {
+   "apps": 2,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  }
+ }
+}
