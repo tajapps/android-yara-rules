@@ -2,6 +2,19 @@
 
 Free, open source YARA rules for Android malware. 28 rules for 14 families and kits, written by hand from the code of real samples.
 
+```console
+$ python3 tools/scan_apk.py b86fe935.apk
+b86fe935.apk
+  MATCH Ykauyu_RAT_dropper_dex  (author: TAJ APPS)
+        in b86fe935.apk > classes.dex
+        https://tajapps.com/research/ykauyu-rat.html
+  MATCH Ykauyu_RAT_payload_dex  (author: TAJ APPS)
+        in b86fe935.apk > assets/raw.apk > classes.dex
+        https://tajapps.com/research/ykauyu-rat.html
+```
+
+This is real output for a [sample of the Ykauyu RAT](https://bazaar.abuse.ch/sample/b86fe935a1a28b8d6f55f9be3538cf6b353518d9c0bdb55a52f2c536cc289477/). The malware hides a second app inside the first. One command found both. Plain YARA with the same rules finds nothing in this APK, because the code inside is compressed.
+
 - **Tested.** Every rule ran against 2,801 different Android apps and 1,616 unpacked code files. No rule matched any of the 407 harmless apps among them. The table below shows what each rule matched.
 - **Clear about what to scan.** YARA sees an APK as one compressed file, so many rules find nothing when you scan the APK directly. Each rule says which layer it needs.
 - **Explained.** Every rule links to a public analysis of the malware.
