@@ -45,6 +45,31 @@ rule Fake_mParivahan_dropper_loader_dex
         uint32(0) == 0x0a786564 and $a and 2 of ($b, $c, $d)
 }
 
+rule GhostBat_2026_sms_sync_dex
+{
+    meta:
+        id = "1f1fd7e3-f466-546e-9c10-813ddc0fd7c9"
+        family = "GhostBat RAT"
+        kind = "RAT"
+        layer = "unpacked"
+        description = "GhostBat RAT, 2026 line: SMS sync with a panel, in the app that the dropper installs"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/ghostbat.html"
+        hash = "50d963691b9d29ed74478e507d8799a1f0ce08c70622aa4530831c73e766ceb0"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $n1 = "Lcom/veltrix/documents/" ascii
+        $n2 = "Lcom/vault/document/" ascii
+        $a1 = "SmsBatchReq" ascii
+        $a2 = "PanelApi" ascii
+        $a3 = "smsSyncRunning" ascii
+        $a4 = "triggerSmsSync" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 1 of ($n*) and 2 of ($a*)
+}
+
 rule MobileCore_installer_dex
 {
     meta:

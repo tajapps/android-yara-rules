@@ -1,8 +1,29 @@
 {
  "license": "DRL 1.1",
  "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
- "count": 28,
+ "count": 46,
  "rules": [
+  {
+   "name": "Aberebot_dex",
+   "file": "rules/aberebot/aberebot.yar",
+   "id": "080514a1-9100-513b-b773-9e925bd7b0ef",
+   "family": "Aberebot",
+   "kind": "banking trojan",
+   "layer": "inside",
+   "description": "Aberebot (Escobar) banking trojan: messages that it sends to its Telegram bot. First described by Cyble",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/aberebot.html",
+   "hash": "b27e363d2365ea2cc02ce83fd92f62d0035b676b1a5b6d0a4ae91b07840fc4f9",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
   {
    "name": "AccWatcher_loader_dex",
    "file": "rules/accwatcher/accwatcher.yar",
@@ -65,6 +86,48 @@
    }
   },
   {
+   "name": "Albiriox_dex",
+   "file": "rules/albiriox/albiriox.yar",
+   "id": "676ea793-0670-58c7-b282-52b82ab65b0a",
+   "family": "Albiriox",
+   "kind": "banking trojan",
+   "layer": "inside",
+   "description": "Albiriox banking trojan: names of its bot commands. First described by Cleafy",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/albiriox.html",
+   "hash": "8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Alien_dex",
+   "file": "rules/alien/alien.yar",
+   "id": "9dfdfde7-e9c4-543b-926d-c99e174e3ef4",
+   "family": "Alien",
+   "kind": "banking trojan",
+   "layer": "unpacked",
+   "description": "Alien banking trojan, a successor of Cerberus: log messages and commands. First described by ThreatFabric",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/alien.html",
+   "hash": "39ccc5d7009aefac18891c70a16b857b98481d6f69800075e31900c4dc9ef000",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 0,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
    "name": "ArcticRAT_payload_dex",
    "file": "rules/arcticrat/arcticrat.yar",
    "id": "311ad242-d6e7-589b-a004-e77f6fde3b08",
@@ -75,6 +138,90 @@
    "author": "TAJ APPS",
    "date": "2026-12-28",
    "reference": "https://tajapps.com/research/arcticrat.html",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "BasBanke_B4A_dex",
+   "file": "rules/basbanke/basbanke.yar",
+   "id": "8c2ddf54-1be6-548e-afd2-2111f85054c5",
+   "family": "BasBanke",
+   "kind": "banking trojan",
+   "layer": "inside",
+   "description": "BasBanke (Coybot) banking trojan written in Basic (B4A): its own module names. First described by Kaspersky",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/basbanke.html",
+   "hash": "43dcc35fa9d100a643e1a214dc06ddc5acefc5528eb4b3df170daa8d293fbf82",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Brokewell_dex",
+   "file": "rules/brokewell/brokewell.yar",
+   "id": "9dd9b675-af2c-517c-b477-2d46836cc113",
+   "family": "Brokewell",
+   "kind": "banking trojan",
+   "layer": "inside",
+   "description": "Brokewell banking trojan: its own class names. First described by ThreatFabric",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/brokewell.html",
+   "hash": "d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Chameleon_CRM_dropper_dex",
+   "file": "rules/chameleon/chameleon.yar",
+   "id": "7c7b49f9-10be-545f-9386-866e387ec529",
+   "family": "Chameleon",
+   "kind": "dropper",
+   "layer": "inside",
+   "description": "Dropper of the Chameleon banking trojan: a fake CRM login page that installs a hidden app. Campaign first described by ThreatFabric",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://www.threatfabric.com/blogs/chameleon-is-now-targeting-employees-masquerading-as-crm-app",
+   "hash": "b8ea74902684dcced62a5ca2c1d6932659decfefcbdb2615bfe5899e05eb1451",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Octo_Coper_dex",
+   "file": "rules/coper-octo/coper-octo.yar",
+   "id": "5541ce70-8ace-52ca-b195-0052a0c998f8",
+   "family": "Coper (Octo)",
+   "kind": "banking trojan",
+   "layer": "inside",
+   "description": "Octo (Coper) banking trojan: names of its settings and commands. First described by Doctor Web",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/coper.html",
+   "hash": "841e432a41b9625040704fd636d4fc3814a6d4193fa315cd78cfed9aa3991c04",
    "license": "DRL 1.1",
    "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
    "test": {
@@ -106,6 +253,27 @@
    }
   },
   {
+   "name": "ERMAC_Hook_dex",
+   "file": "rules/ermac-and-hook/ermac-and-hook.yar",
+   "id": "2a38e46b-a9f5-5d0a-a151-6692479b3bc3",
+   "family": "ERMAC and Hook",
+   "kind": "banking trojan",
+   "layer": "inside",
+   "description": "ERMAC and Hook banking trojans, which share code: names of their bot commands. First described by ThreatFabric",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/ermac.html",
+   "hash": "4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
    "name": "EXNACE_fake_trading_app",
    "file": "rules/exnace/exnace.yar",
    "id": "d24bd7c2-07f9-51f1-af85-22c3b13c8a5c",
@@ -122,6 +290,27 @@
    "test": {
     "apps": 1,
     "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Shell_VPN_installer_dex",
+   "file": "rules/fake-bank-card-kit/fake-bank-card-kit.yar",
+   "id": "6ce0023b-8e96-5506-9e08-21a8c94ae2bc",
+   "family": "Fake bank card kit",
+   "kind": "shared installer",
+   "layer": "inside",
+   "description": "Installer shell that opens a blocking VPN and installs a hidden second app. Several malware families use it: RatHat, a fake bank card kit from India, fake mParivahan apps",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/fake-bank-card-kit.html",
+   "hash": "e76aa46e2d4d258ac073f01038d7ea8a6bd0cf2cee118c8610b13fe0d1ca7ab6",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 109,
+    "code_files": 1,
     "by_hand": 0,
     "ordinary_apps": 0
    }
@@ -292,6 +481,27 @@
    }
   },
   {
+   "name": "GhostBat_2026_sms_sync_dex",
+   "file": "rules/ghostbat-rat/ghostbat-rat.yar",
+   "id": "1f1fd7e3-f466-546e-9c10-813ddc0fd7c9",
+   "family": "GhostBat RAT",
+   "kind": "RAT",
+   "layer": "unpacked",
+   "description": "GhostBat RAT, 2026 line: SMS sync with a panel, in the app that the dropper installs",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/ghostbat.html",
+   "hash": "50d963691b9d29ed74478e507d8799a1f0ce08c70622aa4530831c73e766ceb0",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 3,
+    "code_files": 28,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
    "name": "MobileCore_installer_dex",
    "file": "rules/ghostbat-rat/ghostbat-rat.yar",
    "id": "61e6d0a8-4eef-5ae7-84f4-eba711e5fc6d",
@@ -306,8 +516,8 @@
    "license": "DRL 1.1",
    "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
    "test": {
-    "apps": 1010,
-    "code_files": 389,
+    "apps": 1018,
+    "code_files": 396,
     "by_hand": 0,
     "ordinary_apps": 0
    }
@@ -350,6 +560,27 @@
    "test": {
     "apps": 29,
     "code_files": 26,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "GodFather_dex",
+   "file": "rules/godfather/godfather.yar",
+   "id": "15d2298e-977a-526d-a4d2-1657bc2cc571",
+   "family": "Godfather",
+   "kind": "banking trojan",
+   "layer": "inside",
+   "description": "GodFather banking trojan: names of its settings. First described by ThreatFabric and Group-IB",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/godfather.html",
+   "hash": "a6ed100ae42e4fdabfd1b4c992762152bc4a11cc8e521b647b444c75bb7a9782",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 2,
+    "code_files": 0,
     "by_hand": 0,
     "ordinary_apps": 0
    }
@@ -460,6 +691,27 @@
    }
   },
   {
+   "name": "Oscorp_UBEL_dex",
+   "file": "rules/oscorp-ubel/oscorp-ubel.yar",
+   "id": "631c01fc-27d1-5cac-b406-59c7ffbe588f",
+   "family": "Oscorp (UBEL)",
+   "kind": "banking trojan",
+   "layer": "inside",
+   "description": "Oscorp (UBEL) banking trojan: server paths and messages. First described by CERT-AGID",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/oscorp.html",
+   "hash": "0960616a0aeb78083983043d46d7fb6283550f5ea6335a5e88a3194fed9afdf4",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
    "name": "Packer_assets_i_loader_dex",
    "file": "rules/rathat/rathat.yar",
    "id": "36418c18-e329-533c-82d0-0e20fe13cd0c",
@@ -502,6 +754,27 @@
    }
   },
   {
+   "name": "RatHat_app_dex",
+   "file": "rules/rathat/rathat.yar",
+   "id": "e13bf956-a6e1-5272-b78f-01ca7d2d3723",
+   "family": "RatHat",
+   "kind": "RAT",
+   "layer": "unpacked",
+   "description": "RatHat RAT: the app talks to its own local agent through these private paths",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/rathat.html",
+   "hash": "d3a3ce7902cad343956d626fe0b9027f61cbc9f8700dc8212d0609222cc35f11",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 17,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
    "name": "Remo_GoldFactory_Android_2026_dex",
    "file": "rules/remo/remo.yar",
    "id": "26dc6299-21d5-5ca0-9ae9-e944f5637a4e",
@@ -517,6 +790,69 @@
    "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
    "test": {
     "apps": 8,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "SpyNote_CraxsRAT_dex",
+   "file": "rules/spynote/spynote.yar",
+   "id": "b65a6cb8-6051-5b52-8eb8-879ffaf70831",
+   "family": "SpyNote",
+   "kind": "RAT",
+   "layer": "inside",
+   "description": "SpyNote family, CraxsRAT line: class names of a normal build, or the author's spelling mistakes that stay in an obfuscated build. SpyNote was first described by Unit 42",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/spynote.html",
+   "hash": "75ebc20b870c52ea7992b3b66a91f499d0d405e30a061b70b93cb0c9812a6c49",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 2,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "SURXRAT_dex",
+   "file": "rules/surxrat/surxrat.yar",
+   "id": "ef53b4d9-da94-53b9-b8fd-83d5e9465895",
+   "family": "SURXRAT",
+   "kind": "RAT",
+   "layer": "inside",
+   "description": "SURXRAT remote access trojan with a file locker: its commands and server paths. First described by Cyble",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://cyble.com/blog/surxrat-downloads-large-llm-module-from-hugging-face/",
+   "hash": "10bb79310da8592fee743cd95b78f36dfac6753a43e223457f0060850dccd89e",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "TgToxic_dex",
+   "file": "rules/tgtoxic/tgtoxic.yar",
+   "id": "19e7c6e6-4faa-50de-a78b-f61f58ef7743",
+   "family": "TgToxic",
+   "kind": "banking trojan",
+   "layer": "inside",
+   "description": "TgToxic banking trojan: names of its remote control commands. First described by Trend Micro",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/tgtoxic.html",
+   "hash": "fde931224d2e558e67ac8c9c0c1d0aac4f7562622a67870d6c3024bdeb851676",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 7,
     "code_files": 0,
     "by_hand": 0,
     "ordinary_apps": 0
@@ -539,6 +875,48 @@
    "test": {
     "apps": 1,
     "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "UltraMob_dex",
+   "file": "rules/ultramob/ultramob.yar",
+   "id": "4934ae7e-88a6-53b1-b97d-7c0baa9cfdef",
+   "family": "UltraMob",
+   "kind": "spyware",
+   "layer": "inside",
+   "description": "UltraMob spyware: files and tables for the stolen data, Italian messages. First described by Osservatorio Nessuno",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/ultramob.html",
+   "hash": "6ccc01957469c36c64f0cf4d2b4667399fb6d85be95ed9ae04c694fcb1a4bae5",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 4,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Vultur_dex",
+   "file": "rules/vultur/vultur.yar",
+   "id": "15e6b3ba-77fb-593e-9f5d-0f3d00d027a1",
+   "family": "Vultur",
+   "kind": "banking trojan",
+   "layer": "inside",
+   "description": "Vultur banking trojan: names of its screen streaming and keylogger settings. First described by ThreatFabric",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://www.threatfabric.com/blogs/vultur-v-for-vnc",
+   "hash": "f4d7e9ec4eda034c29b8d73d479084658858f56e67909c2ffedf9223d7ca9bd2",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 0,
     "by_hand": 0,
     "ordinary_apps": 0
    }

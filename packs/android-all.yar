@@ -1,9 +1,33 @@
 /*
   All rules
-  28 rules, from https://github.com/tajapps/android-yara-rules
+  46 rules, from https://github.com/tajapps/android-yara-rules
   License: Detection Rule License (DRL) 1.1. Keep the "author" of a rule when you share it and when you show its matches.
   This file is generated. Edit the files in rules/ instead.
 */
+
+rule Aberebot_dex
+{
+    meta:
+        id = "080514a1-9100-513b-b773-9e925bd7b0ef"
+        family = "Aberebot"
+        kind = "banking trojan"
+        layer = "inside"
+        description = "Aberebot (Escobar) banking trojan: messages that it sends to its Telegram bot. First described by Cyble"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/aberebot.html"
+        hash = "b27e363d2365ea2cc02ce83fd92f62d0035b676b1a5b6d0a4ae91b07840fc4f9"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "A new target is online!%0ABOT ID: " ascii
+        $s2 = "Hourly Bot Check%0ABOT ID: " ascii
+        $s3 = "New SMS Received!%0ABOT ID: " ascii
+        $s4 = "%0ABanking Apps%0A---" ascii
+        $s5 = "%0AStatus: ONLINE" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 3 of them
+}
 
 rule AccWatcher_loader_dex
 {
@@ -79,6 +103,62 @@ rule AccWatcher_watcher
         $dex at 0 and $c and 2 of ($s*)
 }
 
+rule Albiriox_dex
+{
+    meta:
+        id = "676ea793-0670-58c7-b282-52b82ab65b0a"
+        family = "Albiriox"
+        kind = "banking trojan"
+        layer = "inside"
+        description = "Albiriox banking trojan: names of its bot commands. First described by Cleafy"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/albiriox.html"
+        hash = "8703ee8685a47d4085b737b29aaa0f6f7898985b41963bd15d7027c75a609a3e"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "\x14clear_phone_password\x00" ascii
+        $s2 = "\x12get_phone_password\x00" ascii
+        $s3 = "\x11discover_accounts\x00" ascii
+        $s4 = "\x17get_screenshot_keywords\x00" ascii
+        $s5 = "\x12black_blank_screen\x00" ascii
+        $s6 = "\x10realtime_overlay\x00" ascii
+        $s7 = "\x10get_analyzed_sms\x00" ascii
+        $s8 = "\x16request_sms_permission\x00" ascii
+        $s9 = "\x0eget_sms_status\x00" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 5 of them
+}
+
+rule Alien_dex
+{
+    meta:
+        id = "9dfdfde7-e9c4-543b-926d-c99e174e3ef4"
+        family = "Alien"
+        kind = "banking trojan"
+        layer = "unpacked"
+        description = "Alien banking trojan, a successor of Cerberus: log messages and commands. First described by ThreatFabric"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/alien.html"
+        hash = "39ccc5d7009aefac18891c70a16b857b98481d6f69800075e31900c4dc9ef000"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "SEND Keylogger" ascii
+        $s2 = "ForwardCALL: " ascii
+        $s3 = "\x10ErrorGetSavedSMS\x00" ascii
+        $s4 = "\x0fSend_add_socks5\x00" ascii
+        $s5 = "\x10run_admin_device\x00" ascii
+        $s6 = "\x10send_mailing_sms\x00" ascii
+        $s7 = "Send Saved SMS" ascii
+        $s8 = "ERROR callForward" ascii
+        $s9 = "Error: Start USSD" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 5 of them
+}
+
 rule ArcticRAT_payload_dex
 {
     meta:
@@ -104,6 +184,118 @@ rule ArcticRAT_payload_dex
         $s8 = "phisdata||" ascii
     condition:
         $dex at 0 and 4 of ($s*)
+}
+
+rule BasBanke_B4A_dex
+{
+    meta:
+        id = "8c2ddf54-1be6-548e-afd2-2111f85054c5"
+        family = "BasBanke"
+        kind = "banking trojan"
+        layer = "inside"
+        description = "BasBanke (Coybot) banking trojan written in Basic (B4A): its own module names. First described by Kaspersky"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/basbanke.html"
+        hash = "43dcc35fa9d100a643e1a214dc06ddc5acefc5528eb4b3df170daa8d293fbf82"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "\x14startactoverlay.java\x00" ascii
+        $s2 = "\x14lockedoutactold.java\x00" ascii
+        $s3 = "\x11clsgvcrddnew.java\x00" ascii
+        $s4 = "\x14runussdcodefast.java\x00" ascii
+        $s5 = "\x10trackggppss.java\x00" ascii
+        $s6 = "\x15xiaomireqsmsperm.java\x00" ascii
+        $s7 = "\x14startsmspermnew.java\x00" ascii
+        $s8 = "\x14startactdevmang.java\x00" ascii
+        $s9 = "\x1erequestdrawoverpermission.java\x00" ascii
+        $s10 = "\x13takescreenshot.java\x00" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 5 of them
+}
+
+rule Brokewell_dex
+{
+    meta:
+        id = "9dd9b675-af2c-517c-b477-2d46836cc113"
+        family = "Brokewell"
+        kind = "banking trojan"
+        layer = "inside"
+        description = "Brokewell banking trojan: its own class names. First described by ThreatFabric"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/brokewell.html"
+        hash = "d807070973bde0d85f260950dc764e46a0ba486f62da3e62f3b229ca3ea322f1"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "Lcom/brkwl/upstracking/askLOCKPIN;" ascii
+        $s2 = "Lcom/brkwl/upstracking/WebvInject;" ascii
+        $s3 = "Lcom/brkwl/upstracking/AccSrvc;" ascii
+        $s4 = "Lcom/brkwl/upstracking/ScRec;" ascii
+        $s5 = "Lcom/brkwl/upstracking/FrgSrvc;" ascii
+        $s6 = "Lcom/brkwl/upstracking/SMSBroadcastReceiver;" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 3 of them
+}
+
+rule Chameleon_CRM_dropper_dex
+{
+    meta:
+        id = "7c7b49f9-10be-545f-9386-866e387ec529"
+        family = "Chameleon"
+        kind = "dropper"
+        layer = "inside"
+        description = "Dropper of the Chameleon banking trojan: a fake CRM login page that installs a hidden app. Campaign first described by ThreatFabric"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://www.threatfabric.com/blogs/chameleon-is-now-targeting-employees-masquerading-as-crm-app"
+        hash = "b8ea74902684dcced62a5ca2c1d6932659decfefcbdb2615bfe5899e05eb1451"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "\x0c%IS_SAMSUNG%\x00" ascii
+        $s2 = "\x0b%IS_XIAOMI%\x00" ascii
+        $s3 = "\x0b%APP_TITLE%\x00" ascii
+        $s4 = "\x0dcom.wrap.jump\x00" ascii
+        $s5 = "Lcom/stub/webview/MainActivity$MyJavaScriptInterface;" ascii
+        $s6 = "Unrecognized status received from installer: " ascii
+    condition:
+        uint32(0) == 0x0a786564 and 4 of them
+}
+
+rule Octo_Coper_dex
+{
+    meta:
+        id = "5541ce70-8ace-52ca-b195-0052a0c998f8"
+        family = "Coper (Octo)"
+        kind = "banking trojan"
+        layer = "inside"
+        description = "Octo (Coper) banking trojan: names of its settings and commands. First described by Doctor Web"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/coper.html"
+        hash = "841e432a41b9625040704fd636d4fc3814a6d4193fa315cd78cfed9aa3991c04"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "\x0abot_smarts\x00" ascii
+        $s2 = "\x0ebot_smarts_ver\x00" ascii
+        $s3 = "\x10panel_smarts_ver\x00" ascii
+        $s4 = "\x11keylog_prefs_data\x00" ascii
+        $s5 = "\x11injects_to_enable\x00" ascii
+        $s6 = "\x12injects_to_disable\x00" ascii
+        $s7 = "\x12devadmin_uninstall\x00" ascii
+        $s8 = "\x08kill_bot\x00" ascii
+        $s9 = "\x10got_acsb_cleanup\x00" ascii
+        $s10 = "\x16close_activity_injects\x00" ascii
+        $s11 = "\x17last_vnc_stream_attempt\x00" ascii
+        $s12 = "\x0fblock_push_apps\x00" ascii
+        $s13 = "\x10send_log_injects\x00" ascii
+        $s14 = "\x10acsb_system_init\x00" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 6 of them
 }
 
 rule DossierTap_NFC_relay_reader_dex
@@ -135,6 +327,41 @@ rule DossierTap_NFC_relay_reader_dex
         $dex at 0 and ( 5 of ($m*) or ( $pkg and 3 of ($m*, $u*) ) )
 }
 
+rule ERMAC_Hook_dex
+{
+    meta:
+        id = "2a38e46b-a9f5-5d0a-a151-6692479b3bc3"
+        family = "ERMAC and Hook"
+        kind = "banking trojan"
+        layer = "inside"
+        description = "ERMAC and Hook banking trojans, which share code: names of their bot commands. First described by ThreatFabric"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/ermac.html"
+        hash = "4f181b3a42657a4c18a898d84108f7500baf243a2ac710adec1c5938cf0adb57"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "\x09start_vnc\x00" ascii
+        $s2 = "\x08stop_vnc\x00" ascii
+        $s3 = "\x0etakescreenshot\x00" ascii
+        $s4 = "\x0copenwhatsapp\x00" ascii
+        $s5 = "\x0dsend_sms_many\x00" ascii
+        $s6 = "\x13startauthenticator2\x00" ascii
+        $s7 = "\x09startussd\x00" ascii
+        $s8 = "\x0bstartinject\x00" ascii
+        $s9 = "\x0blogaccounts\x00" ascii
+        $s10 = "\x0egetinstallapps\x00" ascii
+        $s11 = "\x17updateinjectandlistapps\x00" ascii
+        $s12 = "\x0eonpointerevent\x00" ascii
+        $s13 = "\x0bclickattext\x00" ascii
+        $s14 = "\x11deleteapplication\x00" ascii
+        $s15 = "\x0bforwardcall\x00" ascii
+        $s16 = "\x06killme\x00" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 8 of them
+}
+
 rule EXNACE_fake_trading_app
 {
     meta:
@@ -157,6 +384,33 @@ rule EXNACE_fake_trading_app
         $d = "Lcom/exnace/notebook/MainActivity;" ascii
     condition:
         $dex at 0 and 2 of ($a, $b, $c, $d)
+}
+
+rule Shell_VPN_installer_dex
+{
+    meta:
+        id = "6ce0023b-8e96-5506-9e08-21a8c94ae2bc"
+        family = "Fake bank card kit"
+        kind = "shared installer"
+        layer = "inside"
+        description = "Installer shell that opens a blocking VPN and installs a hidden second app. Several malware families use it: RatHat, a fake bank card kit from India, fake mParivahan apps"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/fake-bank-card-kit.html"
+        hash = "e76aa46e2d4d258ac073f01038d7ea8a6bd0cf2cee118c8610b13fe0d1ca7ab6"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "window.__SHELL_BOOTSTRAP__ = " ascii
+        $s2 = "window.__SHELL_RUNTIME__=" ascii
+        $s3 = "BlockingVpnService" ascii
+        $s4 = "AwaitingVpnPermission(target=" ascii
+        $s5 = "ChildLaunchFailed(failure=" ascii
+        $s6 = "ChildApkMetadata(packageName=" ascii
+        $s7 = ", shellOpenedReported=" ascii
+        $s8 = "CRLX digest unavailable" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 5 of them
 }
 
 rule India_AryanAppStore_dropper_apk
@@ -361,6 +615,31 @@ rule Fake_mParivahan_dropper_loader_dex
         uint32(0) == 0x0a786564 and $a and 2 of ($b, $c, $d)
 }
 
+rule GhostBat_2026_sms_sync_dex
+{
+    meta:
+        id = "1f1fd7e3-f466-546e-9c10-813ddc0fd7c9"
+        family = "GhostBat RAT"
+        kind = "RAT"
+        layer = "unpacked"
+        description = "GhostBat RAT, 2026 line: SMS sync with a panel, in the app that the dropper installs"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/ghostbat.html"
+        hash = "50d963691b9d29ed74478e507d8799a1f0ce08c70622aa4530831c73e766ceb0"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $n1 = "Lcom/veltrix/documents/" ascii
+        $n2 = "Lcom/vault/document/" ascii
+        $a1 = "SmsBatchReq" ascii
+        $a2 = "PanelApi" ascii
+        $a3 = "smsSyncRunning" ascii
+        $a4 = "triggerSmsSync" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 1 of ($n*) and 2 of ($a*)
+}
+
 rule MobileCore_installer_dex
 {
     meta:
@@ -433,6 +712,32 @@ rule Gigabud_JGAPKENC_dropper_dex
         $g = "__JG_" ascii
     condition:
         uint32(0) == 0x0a786564 and 4 of them
+}
+
+rule GodFather_dex
+{
+    meta:
+        id = "15d2298e-977a-526d-a4d2-1657bc2cc571"
+        family = "Godfather"
+        kind = "banking trojan"
+        layer = "inside"
+        description = "GodFather banking trojan: names of its settings. First described by ThreatFabric and Group-IB"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/godfather.html"
+        hash = "a6ed100ae42e4fdabfd1b4c992762152bc4a11cc8e521b647b444c75bb7a9782"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "\x11protect_back_list\x00" ascii
+        $s2 = "\x12protect_click_list\x00" ascii
+        $s3 = "\x13huawei_protect_list\x00" ascii
+        $s4 = "\x0dprotect_allow\x00" ascii
+        $s5 = "\x0cprotecttimer\x00" ascii
+        $s6 = "\x09protect_s\x00" ascii
+        $s7 = "\x12notification_timer\x00" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 5 of them
 }
 
 rule KIO_dropper_netshield_keylib
@@ -561,6 +866,33 @@ rule VPN_installer_nativejavademo_dex
         $dex at 0 and (all of ($c*) or 4 of ($s*))
 }
 
+rule Oscorp_UBEL_dex
+{
+    meta:
+        id = "631c01fc-27d1-5cac-b406-59c7ffbe588f"
+        family = "Oscorp (UBEL)"
+        kind = "banking trojan"
+        layer = "inside"
+        description = "Oscorp (UBEL) banking trojan: server paths and messages. First described by CERT-AGID"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/oscorp.html"
+        hash = "0960616a0aeb78083983043d46d7fb6283550f5ea6335a5e88a3194fed9afdf4"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "achillies/2FA.php" ascii
+        $s2 = "uploads/injects/" ascii
+        $s3 = "\x0dXX:NO APPS:XX\x00" ascii
+        $s4 = "\x0fSCREEN TRND OFF\x00" ascii
+        $s5 = "\x0fHIDDENfirstTime\x00" ascii
+        $s6 = "\x0eapp/device/key\x00" ascii
+        $s7 = "\x0cstream-swipe\x00" ascii
+        $s8 = "Google Authenticator Updated Successfully" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 4 of them
+}
+
 rule Packer_assets_i_loader_dex
 {
     meta:
@@ -609,6 +941,29 @@ rule RatHat_ShellAccWatcher_installer_dex
         uint32(0) == 0x0a786564 and 3 of them
 }
 
+rule RatHat_app_dex
+{
+    meta:
+        id = "e13bf956-a6e1-5272-b78f-01ca7d2d3723"
+        family = "RatHat"
+        kind = "RAT"
+        layer = "unpacked"
+        description = "RatHat RAT: the app talks to its own local agent through these private paths"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/rathat.html"
+        hash = "d3a3ce7902cad343956d626fe0b9027f61cbc9f8700dc8212d0609222cc35f11"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $a1 = "/injectionWatcher/addTask" ascii
+        $a2 = "/injectionWatcher/syncTasks" ascii
+        $a3 = "/injectionWatcher/removeTask" ascii
+        $a4 = "/data/local/tmp/acc_paused" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 3 of them
+}
+
 rule Remo_GoldFactory_Android_2026_dex
 {
     meta:
@@ -638,6 +993,92 @@ rule Remo_GoldFactory_Android_2026_dex
     uint32(0) == 0x0A786564 and $ns1 and 1 of ($ns2, $ns3) and 3 of ($api_*, $cfg_*, $ovl_*)
 }
 
+rule SpyNote_CraxsRAT_dex
+{
+    meta:
+        id = "b65a6cb8-6051-5b52-8eb8-879ffaf70831"
+        family = "SpyNote"
+        kind = "RAT"
+        layer = "inside"
+        description = "SpyNote family, CraxsRAT line: class names of a normal build, or the author's spelling mistakes that stay in an obfuscated build. SpyNote was first described by Unit 42"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/spynote.html"
+        hash = "75ebc20b870c52ea7992b3b66a91f499d0d405e30a061b70b93cb0c9812a6c49"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $a1 = "\x11CraxsBrowser.java\x00" ascii
+        $a2 = "\x12CameraActvity.java\x00" ascii
+        $a3 = "\x12RecordPayPass.java\x00" ascii
+        $a4 = "\x14HandleScreenCap.java\x00" ascii
+        $a5 = "\x15RequestScreenCap.java\x00" ascii
+        $a6 = "\x10ClickUnlock.java\x00" ascii
+        $b1 = "\x0bArrytotouch\x00" ascii
+        $b2 = "\x0eCurrnetLanuage\x00" ascii
+        $b3 = "\x0aExptionmsg\x00" ascii
+        $b4 = "\x0aEvntTEXTV2\x00" ascii
+        $b5 = "\x0cSkiltonCanvs\x00" ascii
+        $b6 = "\x0cinilazserver\x00" ascii
+        $b7 = "\x11NointernetDescrip\x00" ascii
+        $b8 = "\x0bSavetoalert\x00" ascii
+        $b9 = "\x14button_DIV_ID_nameOK\x00" ascii
+    condition:
+        uint32(0) == 0x0a786564 and (4 of ($a*) or 5 of ($b*))
+}
+
+rule SURXRAT_dex
+{
+    meta:
+        id = "ef53b4d9-da94-53b9-b8fd-83d5e9465895"
+        family = "SURXRAT"
+        kind = "RAT"
+        layer = "inside"
+        description = "SURXRAT remote access trojan with a file locker: its commands and server paths. First described by Cyble"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://cyble.com/blog/surxrat-downloads-large-llm-module-from-hugging-face/"
+        hash = "10bb79310da8592fee743cd95b78f36dfac6753a43e223457f0060850dccd89e"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "/commands/poll?device_id=" ascii
+        $s2 = "/ransom/key?device_id=" ascii
+        $s3 = "ransomware limited to app's own files" ascii
+        $s4 = "\x13CMD_STOP_RANSOMWARE\x00" ascii
+        $s5 = "\x19CMD_GET_WHATSAPP_MESSAGES\x00" ascii
+        $s6 = "\x10CMD_SET_LOCK_PIN\x00" ascii
+        $s7 = "\x14CMD_CHANGE_WALLPAPER\x00" ascii
+        $s8 = "\x10CMD_OVERLAY_SHOW\x00" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 4 of them
+}
+
+rule TgToxic_dex
+{
+    meta:
+        id = "19e7c6e6-4faa-50de-a78b-f61f58ef7743"
+        family = "TgToxic"
+        kind = "banking trojan"
+        layer = "inside"
+        description = "TgToxic banking trojan: names of its remote control commands. First described by Trend Micro"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/tgtoxic.html"
+        hash = "fde931224d2e558e67ac8c9c0c1d0aac4f7562622a67870d6c3024bdeb851676"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "\x09ask_relay\x00" ascii
+        $s2 = "\x0cscreen_relay\x00" ascii
+        $s3 = "\x0fbusketmonmaster\x00" ascii
+        $s4 = "\x14lg_gesture_lock_dots\x00" ascii
+        $s5 = "\x16no_permission_read_sms\x00" ascii
+        $s6 = "\x0fno_sms_in_phone\x00" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 4 of them
+}
+
 rule TwinGuard_RAT_dex
 {
     meta:
@@ -663,6 +1104,57 @@ rule TwinGuard_RAT_dex
         $u2 = "/ws/remote/control" ascii
     condition:
         uint32(0) == 0x0a786564 and 4 of them
+}
+
+rule UltraMob_dex
+{
+    meta:
+        id = "4934ae7e-88a6-53b1-b97d-7c0baa9cfdef"
+        family = "UltraMob"
+        kind = "spyware"
+        layer = "inside"
+        description = "UltraMob spyware: files and tables for the stolen data, Italian messages. First described by Osservatorio Nessuno"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/ultramob.html"
+        hash = "6ccc01957469c36c64f0cf4d2b4667399fb6d85be95ed9ae04c694fcb1a4bae5"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "\x0cSmsFile.json\x00" ascii
+        $s2 = "\x0eCallsFile.json\x00" ascii
+        $s3 = "\x10Screenshots.json\x00" ascii
+        $s4 = "\x1aCALL_AND_SMS_RETRIEVED_KEY\x00" ascii
+        $s5 = "DELETE FROM MessengerScreenshot" ascii
+        $s6 = "/FacebookMessengerParser" ascii
+        $s7 = "/MySocketTelegramChatData;" ascii
+        $s8 = "Nuovo SMS inviato: " ascii
+        $s9 = "Nuovo SMS ricevuto: " ascii
+    condition:
+        uint32(0) == 0x0a786564 and 4 of them
+}
+
+rule Vultur_dex
+{
+    meta:
+        id = "15e6b3ba-77fb-593e-9f5d-0f3d00d027a1"
+        family = "Vultur"
+        kind = "banking trojan"
+        layer = "inside"
+        description = "Vultur banking trojan: names of its screen streaming and keylogger settings. First described by ThreatFabric"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://www.threatfabric.com/blogs/vultur-v-for-vnc"
+        hash = "f4d7e9ec4eda034c29b8d73d479084658858f56e67909c2ffedf9223d7ca9bd2"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "\x14vnc_config_keylogger\x00" ascii
+        $s2 = "\x0anstart_vnc\x00" ascii
+        $s3 = "\x09nstop_vnc\x00" ascii
+        $s4 = "\x0avnc_config\x00" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 3 of them
 }
 
 rule Ykauyu_RAT_payload_dex

@@ -1,6 +1,6 @@
 /*
   Rules for unpacked code: decrypted DEX files and memory
-  11 rules, from https://github.com/tajapps/android-yara-rules
+  14 rules, from https://github.com/tajapps/android-yara-rules
   License: Detection Rule License (DRL) 1.1. Keep the "author" of a rule when you share it and when you show its matches.
   This file is generated. Edit the files in rules/ instead.
 */
@@ -52,6 +52,34 @@ rule AccWatcher_watcher
         $s4 = "heartbeat_timeout" ascii
     condition:
         $dex at 0 and $c and 2 of ($s*)
+}
+
+rule Alien_dex
+{
+    meta:
+        id = "9dfdfde7-e9c4-543b-926d-c99e174e3ef4"
+        family = "Alien"
+        kind = "banking trojan"
+        layer = "unpacked"
+        description = "Alien banking trojan, a successor of Cerberus: log messages and commands. First described by ThreatFabric"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/alien.html"
+        hash = "39ccc5d7009aefac18891c70a16b857b98481d6f69800075e31900c4dc9ef000"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "SEND Keylogger" ascii
+        $s2 = "ForwardCALL: " ascii
+        $s3 = "\x10ErrorGetSavedSMS\x00" ascii
+        $s4 = "\x0fSend_add_socks5\x00" ascii
+        $s5 = "\x10run_admin_device\x00" ascii
+        $s6 = "\x10send_mailing_sms\x00" ascii
+        $s7 = "Send Saved SMS" ascii
+        $s8 = "ERROR callForward" ascii
+        $s9 = "Error: Start USSD" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 5 of them
 }
 
 rule ArcticRAT_payload_dex
@@ -209,6 +237,31 @@ rule Fake_mParivahan_dropper_loader_dex
         uint32(0) == 0x0a786564 and $a and 2 of ($b, $c, $d)
 }
 
+rule GhostBat_2026_sms_sync_dex
+{
+    meta:
+        id = "1f1fd7e3-f466-546e-9c10-813ddc0fd7c9"
+        family = "GhostBat RAT"
+        kind = "RAT"
+        layer = "unpacked"
+        description = "GhostBat RAT, 2026 line: SMS sync with a panel, in the app that the dropper installs"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/ghostbat.html"
+        hash = "50d963691b9d29ed74478e507d8799a1f0ce08c70622aa4530831c73e766ceb0"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $n1 = "Lcom/veltrix/documents/" ascii
+        $n2 = "Lcom/vault/document/" ascii
+        $a1 = "SmsBatchReq" ascii
+        $a2 = "PanelApi" ascii
+        $a3 = "smsSyncRunning" ascii
+        $a4 = "triggerSmsSync" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 1 of ($n*) and 2 of ($a*)
+}
+
 rule NetAxiom_payload_dex
 {
     meta:
@@ -287,4 +340,27 @@ rule VPN_installer_nativejavademo_dex
         $s5 = "svpn_on" ascii
     condition:
         $dex at 0 and (all of ($c*) or 4 of ($s*))
+}
+
+rule RatHat_app_dex
+{
+    meta:
+        id = "e13bf956-a6e1-5272-b78f-01ca7d2d3723"
+        family = "RatHat"
+        kind = "RAT"
+        layer = "unpacked"
+        description = "RatHat RAT: the app talks to its own local agent through these private paths"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/rathat.html"
+        hash = "d3a3ce7902cad343956d626fe0b9027f61cbc9f8700dc8212d0609222cc35f11"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $a1 = "/injectionWatcher/addTask" ascii
+        $a2 = "/injectionWatcher/syncTasks" ascii
+        $a3 = "/injectionWatcher/removeTask" ascii
+        $a4 = "/data/local/tmp/acc_paused" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 3 of them
 }

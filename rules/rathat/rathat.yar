@@ -45,3 +45,26 @@ rule RatHat_ShellAccWatcher_installer_dex
     condition:
         uint32(0) == 0x0a786564 and 3 of them
 }
+
+rule RatHat_app_dex
+{
+    meta:
+        id = "e13bf956-a6e1-5272-b78f-01ca7d2d3723"
+        family = "RatHat"
+        kind = "RAT"
+        layer = "unpacked"
+        description = "RatHat RAT: the app talks to its own local agent through these private paths"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/rathat.html"
+        hash = "d3a3ce7902cad343956d626fe0b9027f61cbc9f8700dc8212d0609222cc35f11"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $a1 = "/injectionWatcher/addTask" ascii
+        $a2 = "/injectionWatcher/syncTasks" ascii
+        $a3 = "/injectionWatcher/removeTask" ascii
+        $a4 = "/data/local/tmp/acc_paused" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 3 of them
+}

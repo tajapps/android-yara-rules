@@ -1,9 +1,15 @@
 {
  "tested": "2026-12-29",
- "apps": 2801,
+ "apps": 2817,
  "ordinary_apps": 407,
- "code_files": 1616,
+ "code_files": 1630,
  "rules": {
+  "Aberebot_dex": {
+   "apps": 1,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "AccWatcher_loader_dex": {
    "apps": 3,
    "code_files": 1,
@@ -22,15 +28,51 @@
    "by_hand": 1,
    "ordinary_apps": 0
   },
+  "Albiriox_dex": {
+   "apps": 1,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Alien_dex": {
+   "apps": 0,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "ArcticRAT_payload_dex": {
    "apps": 1,
    "code_files": 1,
    "by_hand": 0,
    "ordinary_apps": 0
   },
+  "BasBanke_B4A_dex": {
+   "apps": 1,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Brokewell_dex": {
+   "apps": 1,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Chameleon_CRM_dropper_dex": {
+   "apps": 1,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "DossierTap_NFC_relay_reader_dex": {
    "apps": 1,
    "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "ERMAC_Hook_dex": {
+   "apps": 1,
+   "code_files": 0,
    "by_hand": 0,
    "ordinary_apps": 0
   },
@@ -58,6 +100,12 @@
    "by_hand": 2,
    "ordinary_apps": 0
   },
+  "GhostBat_2026_sms_sync_dex": {
+   "apps": 3,
+   "code_files": 28,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "GhostBat_Chatee_stealer_dex": {
    "apps": 0,
    "code_files": 0,
@@ -72,6 +120,12 @@
   },
   "Gigabud_VFixed_dropper_apk": {
    "apps": 29,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "GodFather_dex": {
+   "apps": 2,
    "code_files": 0,
    "by_hand": 0,
    "ordinary_apps": 0
@@ -113,8 +167,8 @@
    "ordinary_apps": 0
   },
   "MobileCore_installer_dex": {
-   "apps": 1010,
-   "code_files": 389,
+   "apps": 1018,
+   "code_files": 396,
    "by_hand": 0,
    "ordinary_apps": 0
   },
@@ -130,6 +184,18 @@
    "by_hand": 1,
    "ordinary_apps": 0
   },
+  "Octo_Coper_dex": {
+   "apps": 1,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Oscorp_UBEL_dex": {
+   "apps": 1,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "Packer_assets_i_loader_dex": {
    "apps": 455,
    "code_files": 151,
@@ -142,8 +208,38 @@
    "by_hand": 0,
    "ordinary_apps": 0
   },
+  "RatHat_app_dex": {
+   "apps": 1,
+   "code_files": 17,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "Remo_GoldFactory_Android_2026_dex": {
    "apps": 8,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "SURXRAT_dex": {
+   "apps": 1,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Shell_VPN_installer_dex": {
+   "apps": 109,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "SpyNote_CraxsRAT_dex": {
+   "apps": 1,
+   "code_files": 2,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "TgToxic_dex": {
+   "apps": 7,
    "code_files": 0,
    "by_hand": 0,
    "ordinary_apps": 0
@@ -154,9 +250,21 @@
    "by_hand": 0,
    "ordinary_apps": 0
   },
+  "UltraMob_dex": {
+   "apps": 4,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "VPN_installer_nativejavademo_dex": {
    "apps": 0,
    "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Vultur_dex": {
+   "apps": 1,
+   "code_files": 0,
    "by_hand": 0,
    "ordinary_apps": 0
   },
