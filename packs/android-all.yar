@@ -386,33 +386,6 @@ rule EXNACE_fake_trading_app
         $dex at 0 and 2 of ($a, $b, $c, $d)
 }
 
-rule Shell_VPN_installer_dex
-{
-    meta:
-        id = "6ce0023b-8e96-5506-9e08-21a8c94ae2bc"
-        family = "Fake bank card kit"
-        kind = "shared installer"
-        layer = "inside"
-        description = "Installer shell that opens a blocking VPN and installs a hidden second app. Several malware families use it: RatHat, a fake bank card kit from India, fake mParivahan apps"
-        author = "TAJ APPS"
-        date = "2026-12-29"
-        reference = "https://tajapps.com/research/fake-bank-card-kit.html"
-        hash = "e76aa46e2d4d258ac073f01038d7ea8a6bd0cf2cee118c8610b13fe0d1ca7ab6"
-        license = "DRL 1.1"
-        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
-    strings:
-        $s1 = "window.__SHELL_BOOTSTRAP__ = " ascii
-        $s2 = "window.__SHELL_RUNTIME__=" ascii
-        $s3 = "BlockingVpnService" ascii
-        $s4 = "AwaitingVpnPermission(target=" ascii
-        $s5 = "ChildLaunchFailed(failure=" ascii
-        $s6 = "ChildApkMetadata(packageName=" ascii
-        $s7 = ", shellOpenedReported=" ascii
-        $s8 = "CRLX digest unavailable" ascii
-    condition:
-        uint32(0) == 0x0a786564 and 5 of them
-}
-
 rule India_AryanAppStore_dropper_apk
 {
     meta:
@@ -991,6 +964,33 @@ rule Remo_GoldFactory_Android_2026_dex
     $ovl_face = { EF BE 99 EF BE 9E EF BE 9C EF BE 9A EF BE A0 EF BE 8D EF BE 9A EF BE 9C EF BE 90 EF BE 98 EF BE 91 EF BE 96 EF BE 8B EF BE 96 EF BE 90 EF BE 91 }  // ~"face_recognition"
   condition:
     uint32(0) == 0x0A786564 and $ns1 and 1 of ($ns2, $ns3) and 3 of ($api_*, $cfg_*, $ovl_*)
+}
+
+rule Shell_VPN_installer_dex
+{
+    meta:
+        id = "6ce0023b-8e96-5506-9e08-21a8c94ae2bc"
+        family = "Shell installer"
+        kind = "shared installer"
+        layer = "inside"
+        description = "Installer shell that opens a blocking VPN and installs a hidden second app. It carries several kinds of malware: RatHat, GhostBat, a fake bank card kit from India and others"
+        author = "TAJ APPS"
+        date = "2026-12-29"
+        reference = "https://tajapps.com/research/shell-installer.html"
+        hash = "e76aa46e2d4d258ac073f01038d7ea8a6bd0cf2cee118c8610b13fe0d1ca7ab6"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $s1 = "window.__SHELL_BOOTSTRAP__ = " ascii
+        $s2 = "window.__SHELL_RUNTIME__=" ascii
+        $s3 = "BlockingVpnService" ascii
+        $s4 = "AwaitingVpnPermission(target=" ascii
+        $s5 = "ChildLaunchFailed(failure=" ascii
+        $s6 = "ChildApkMetadata(packageName=" ascii
+        $s7 = ", shellOpenedReported=" ascii
+        $s8 = "CRLX digest unavailable" ascii
+    condition:
+        uint32(0) == 0x0a786564 and 5 of them
 }
 
 rule SpyNote_CraxsRAT_dex

@@ -32,6 +32,8 @@ python3 tools/scan_apk.py suspicious.apk
 
 `scan_apk.py` scans the APK and every code file, library, web page and archive inside it, in memory. It runs nothing and writes nothing.
 
+`tools/open_vault.py` opens the installer that [several malware groups share](https://tajapps.com/research/shell-installer.html): it prints the settings and the hash of the hidden app, and runs nothing.
+
 With plain YARA, choose the pack for what you have:
 
 | Pack | For |
@@ -62,7 +64,6 @@ With plain YARA, choose the pack for what you have:
 | [DossierTap](rules/dossiertap/dossiertap.yar) | `DossierTap_NFC_relay_reader_dex` | files inside the APK | NFC relay | 1 app and 1 unpacked code file |
 | [ERMAC and Hook](rules/ermac-and-hook/ermac-and-hook.yar) | `ERMAC_Hook_dex` | files inside the APK | banking trojan | 1 app |
 | [EXNACE](rules/exnace/exnace.yar) | `EXNACE_fake_trading_app` | files inside the APK | fake app | 1 app |
-| [Fake bank card kit](rules/fake-bank-card-kit/fake-bank-card-kit.yar) | `Shell_VPN_installer_dex` | files inside the APK | shared installer | 109 apps and 1 unpacked code file |
 | [Fake ICICI and Axis card apps](rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar) | `India_AryanAppStore_dropper_apk` | APK file | dropper | 1 app |
 | [Fake ICICI and Axis card apps](rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar) | `India_AryanAppStore_dropper_code` | files inside the APK | dropper | 1 app |
 | [Fake ICICI and Axis card apps](rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar) | `India_Infotech_stealer_dex` | unpacked code | card stealer | 1 file that we unpacked by hand |
@@ -86,6 +87,7 @@ With plain YARA, choose the pack for what you have:
 | [RatHat](rules/rathat/rathat.yar) | `RatHat_ShellAccWatcher_installer_dex` | files inside the APK | installer | 82 apps |
 | [RatHat](rules/rathat/rathat.yar) | `RatHat_app_dex` | unpacked code | RAT | 1 app and 17 unpacked code files |
 | [Remo](rules/remo/remo.yar) | `Remo_GoldFactory_Android_2026_dex` | files inside the APK | RAT | 8 apps |
+| [Shell installer](rules/shell-installer/shell-installer.yar) | `Shell_VPN_installer_dex` | files inside the APK | shared installer | 109 apps and 1 unpacked code file |
 | [SpyNote](rules/spynote/spynote.yar) | `SpyNote_CraxsRAT_dex` | files inside the APK | RAT | 1 app and 2 unpacked code files |
 | [SURXRAT](rules/surxrat/surxrat.yar) | `SURXRAT_dex` | files inside the APK | RAT | 1 app |
 | [TgToxic](rules/tgtoxic/tgtoxic.yar) | `TgToxic_dex` | files inside the APK | banking trojan | 7 apps |

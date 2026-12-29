@@ -295,27 +295,6 @@
    }
   },
   {
-   "name": "Shell_VPN_installer_dex",
-   "file": "rules/fake-bank-card-kit/fake-bank-card-kit.yar",
-   "id": "6ce0023b-8e96-5506-9e08-21a8c94ae2bc",
-   "family": "Fake bank card kit",
-   "kind": "shared installer",
-   "layer": "inside",
-   "description": "Installer shell that opens a blocking VPN and installs a hidden second app. Several malware families use it: RatHat, a fake bank card kit from India, fake mParivahan apps",
-   "author": "TAJ APPS",
-   "date": "2026-12-29",
-   "reference": "https://tajapps.com/research/fake-bank-card-kit.html",
-   "hash": "e76aa46e2d4d258ac073f01038d7ea8a6bd0cf2cee118c8610b13fe0d1ca7ab6",
-   "license": "DRL 1.1",
-   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
-   "test": {
-    "apps": 109,
-    "code_files": 1,
-    "by_hand": 0,
-    "ordinary_apps": 0
-   }
-  },
-  {
    "name": "India_AryanAppStore_dropper_apk",
    "file": "rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar",
    "id": "a8c9d4e7-d93a-5534-82aa-6d220c73743f",
@@ -791,6 +770,27 @@
    "test": {
     "apps": 8,
     "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "Shell_VPN_installer_dex",
+   "file": "rules/shell-installer/shell-installer.yar",
+   "id": "6ce0023b-8e96-5506-9e08-21a8c94ae2bc",
+   "family": "Shell installer",
+   "kind": "shared installer",
+   "layer": "inside",
+   "description": "Installer shell that opens a blocking VPN and installs a hidden second app. It carries several kinds of malware: RatHat, GhostBat, a fake bank card kit from India and others",
+   "author": "TAJ APPS",
+   "date": "2026-12-29",
+   "reference": "https://tajapps.com/research/shell-installer.html",
+   "hash": "e76aa46e2d4d258ac073f01038d7ea8a6bd0cf2cee118c8610b13fe0d1ca7ab6",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 109,
+    "code_files": 1,
     "by_hand": 0,
     "ordinary_apps": 0
    }
