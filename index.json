@@ -1,7 +1,7 @@
 {
  "license": "DRL 1.1",
  "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
- "count": 46,
+ "count": 48,
  "rules": [
   {
    "name": "Aberebot_dex",
@@ -601,6 +601,48 @@
    "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
    "test": {
     "apps": 189,
+    "code_files": 0,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "KoppelTap_NFC_relay_reader_dex",
+   "file": "rules/koppeltap/koppeltap.yar",
+   "id": "4acb73ab-666d-527b-bb72-bdb5f5f6a74d",
+   "family": "KoppelTap",
+   "kind": "NFC card relay",
+   "layer": "inside",
+   "description": "KoppelTap Android NFC card relay, victim-side app (Dutch and Spanish builds of com.nfcrelay.send): JSON message names and screen text class in classes.dex",
+   "author": "TAJ APPS",
+   "date": "2026-12-30",
+   "reference": "https://tajapps.com/research/koppeltap.html",
+   "hash": "68992d46dbbc2485de427eb4c048d219b10bb8d52b17665c3f8dc018e9e4adac",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 2,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "KoppelTap_NFC_relay_apk",
+   "file": "rules/koppeltap/koppeltap.yar",
+   "id": "ae259c60-8931-54e7-8d92-685d35e3e9cf",
+   "family": "KoppelTap",
+   "kind": "NFC card relay",
+   "layer": "apk",
+   "description": "KoppelTap Android NFC card relay: APK signed with the developer's own 'Relay Debug' certificate (serial and name, uncompressed in the APK signing block)",
+   "author": "TAJ APPS",
+   "date": "2026-12-30",
+   "reference": "https://tajapps.com/research/koppeltap.html",
+   "hash": "68992d46dbbc2485de427eb4c048d219b10bb8d52b17665c3f8dc018e9e4adac",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 2,
     "code_files": 0,
     "by_hand": 0,
     "ordinary_apps": 0

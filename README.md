@@ -1,6 +1,6 @@
 # Android YARA rules
 
-Free, open source YARA rules for Android malware. 46 rules for 30 families and kits, written by hand from the code of real samples.
+Free, open source YARA rules for Android malware. 48 rules for 31 families and kits, written by hand from the code of real samples.
 
 ```console
 $ python3 tools/scan_apk.py b86fe935.apk
@@ -79,6 +79,8 @@ With plain YARA, choose the pack for what you have:
 | [Godfather](rules/godfather/godfather.yar) | `GodFather_dex` | files inside the APK | banking trojan | 2 apps |
 | [KIO dropper kit](rules/kio-dropper-kit/kio-dropper-kit.yar) | `KIO_dropper_netshield_keylib` | files inside the APK | dropper | 177 apps |
 | [KIO dropper kit](rules/kio-dropper-kit/kio-dropper-kit.yar) | `KIO_dropper_fake_screens` | files inside the APK | dropper | 189 apps |
+| [KoppelTap](rules/koppeltap/koppeltap.yar) | `KoppelTap_NFC_relay_reader_dex` | files inside the APK | NFC card relay | 2 apps and 1 unpacked code file |
+| [KoppelTap](rules/koppeltap/koppeltap.yar) | `KoppelTap_NFC_relay_apk` | APK file | NFC card relay | 2 apps |
 | [NetAxiom](rules/netaxiom/netaxiom.yar) | `NetAxiom_payload_dex` | unpacked code | RAT | 1 file that we unpacked by hand |
 | [NetAxiom](rules/netaxiom/netaxiom.yar) | `NetAxiom_payload_apk` | unpacked code | RAT | 1 file that we unpacked by hand |
 | [NetAxiom](rules/netaxiom/netaxiom.yar) | `VPN_installer_nativejavademo_dex` | unpacked code | shared installer | 1 unpacked code file |

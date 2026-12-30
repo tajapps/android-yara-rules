@@ -166,6 +166,18 @@
    "by_hand": 0,
    "ordinary_apps": 0
   },
+  "KoppelTap_NFC_relay_apk": {
+   "apps": 2,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "KoppelTap_NFC_relay_reader_dex": {
+   "apps": 2,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "MobileCore_installer_dex": {
    "apps": 1018,
    "code_files": 396,
