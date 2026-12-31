@@ -1,6 +1,6 @@
 # Android YARA rules
 
-Free, open source YARA rules for Android malware. 48 rules for 31 families and kits, written by hand from the code of real samples.
+Free, open source YARA rules for Android malware. 51 rules for 32 families and kits, written by hand from the code of real samples.
 
 ```console
 $ python3 tools/scan_apk.py b86fe935.apk
@@ -89,6 +89,9 @@ With plain YARA, choose the pack for what you have:
 | [RatHat](rules/rathat/rathat.yar) | `RatHat_ShellAccWatcher_installer_dex` | files inside the APK | installer | 82 apps |
 | [RatHat](rules/rathat/rathat.yar) | `RatHat_app_dex` | unpacked code | RAT | 1 app and 17 unpacked code files |
 | [Remo](rules/remo/remo.yar) | `Remo_GoldFactory_Android_2026_dex` | files inside the APK | RAT | 8 apps |
+| [RootRemote](rules/rootremote/rootremote.yar) | `RootRemote_bootstrap_dex` | files inside the APK | root kit and RAT | 7 apps and 8 unpacked code files |
+| [RootRemote](rules/rootremote/rootremote.yar) | `RootRemote_agent_elf` | unpacked code | RAT | 7 files that we unpacked by hand |
+| [RootRemote](rules/rootremote/rootremote.yar) | `RootRemote_CveSuNew_native` | files inside the APK | root kit | 7 apps |
 | [Shell installer](rules/shell-installer/shell-installer.yar) | `Shell_VPN_installer_dex` | files inside the APK | shared installer | 109 apps and 1 unpacked code file |
 | [SpyNote](rules/spynote/spynote.yar) | `SpyNote_CraxsRAT_dex` | files inside the APK | RAT | 1 app and 2 unpacked code files |
 | [SURXRAT](rules/surxrat/surxrat.yar) | `SURXRAT_dex` | files inside the APK | RAT | 1 app |

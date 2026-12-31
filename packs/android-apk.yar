@@ -1,6 +1,6 @@
 /*
   Rules that work on a normal APK (scan the APK and the files inside it)
-  34 rules, from https://github.com/tajapps/android-yara-rules
+  36 rules, from https://github.com/tajapps/android-yara-rules
   License: Detection Rule License (DRL) 1.1. Keep the "author" of a rule when you share it and when you show its matches.
   This file is generated. Edit the files in rules/ instead.
 */
@@ -660,6 +660,56 @@ rule Remo_GoldFactory_Android_2026_dex
     $ovl_face = { EF BE 99 EF BE 9E EF BE 9C EF BE 9A EF BE A0 EF BE 8D EF BE 9A EF BE 9C EF BE 90 EF BE 98 EF BE 91 EF BE 96 EF BE 8B EF BE 96 EF BE 90 EF BE 91 }  // ~"face_recognition"
   condition:
     uint32(0) == 0x0A786564 and $ns1 and 1 of ($ns2, $ns3) and 3 of ($api_*, $cfg_*, $ovl_*)
+}
+
+rule RootRemote_bootstrap_dex
+{
+    meta:
+        id = "19c65678-159e-57de-bf3c-0cc9ccb10d62"
+        family = "RootRemote"
+        kind = "root kit and RAT"
+        layer = "inside"
+        description = "RootRemote: first stage that roots the phone and installs the agent, by its own names in the code"
+        author = "TAJ APPS"
+        date = "2026-12-31"
+        reference = "https://tajapps.com/research/rootremote.html"
+        hash = "483df5d5411401e5a48e2d1615b6ab65520d72ffa27858b81b584a6cb6fc042e"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $dex = "dex\n"
+        $a = "Lio/rootremote/bootstrap/" ascii
+        $b = "/data/local/tmp/rootremote" ascii
+        $c = "io.rootremote.AGENT_TOKEN" ascii
+        $d = "/dev/CveSuNewBridge" ascii
+        $e = "rootremote/rr-agent-arm64" ascii
+    condition:
+        $dex at 0 and 3 of ($a, $b, $c, $d, $e)
+}
+
+rule RootRemote_CveSuNew_native
+{
+    meta:
+        id = "598cf5e4-3251-5fe8-b02f-6d5e6c3feed8"
+        family = "RootRemote"
+        kind = "root kit"
+        layer = "inside"
+        description = "RootRemote: native parts of the CveSuNew root kit"
+        author = "TAJ APPS"
+        date = "2026-12-31"
+        reference = "https://tajapps.com/research/rootremote.html"
+        hash = "483df5d5411401e5a48e2d1615b6ab65520d72ffa27858b81b584a6cb6fc042e"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $a = "Java_io_cvesunew_sdk_" ascii
+        $b = "CveSuNewConfig/v1" ascii
+        $c = "/dev/CveSuNewBootstrapLock" ascii
+        $d = "cvesunew_core_main" ascii
+        $e = "any-signature-cvesu" ascii
+        $f = "CVESUNEW_SHELL_LIBRARY" ascii
+    condition:
+        uint32(0) == 0x464c457f and any of them
 }
 
 rule Shell_VPN_installer_dex

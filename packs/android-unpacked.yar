@@ -1,6 +1,6 @@
 /*
   Rules for unpacked code: decrypted DEX files and memory
-  14 rules, from https://github.com/tajapps/android-yara-rules
+  15 rules, from https://github.com/tajapps/android-yara-rules
   License: Detection Rule License (DRL) 1.1. Keep the "author" of a rule when you share it and when you show its matches.
   This file is generated. Edit the files in rules/ instead.
 */
@@ -363,4 +363,28 @@ rule RatHat_app_dex
         $a4 = "/data/local/tmp/acc_paused" ascii
     condition:
         uint32(0) == 0x0a786564 and 3 of them
+}
+
+rule RootRemote_agent_elf
+{
+    meta:
+        id = "6de17edc-a04d-599a-a4fd-e37ea99e6b0c"
+        family = "RootRemote"
+        kind = "RAT"
+        layer = "unpacked"
+        description = "RootRemote: the Go remote-control agent (rr-agent-arm64)"
+        author = "TAJ APPS"
+        date = "2026-12-31"
+        reference = "https://tajapps.com/research/rootremote.html"
+        hash = "483df5d5411401e5a48e2d1615b6ab65520d72ffa27858b81b584a6cb6fc042e"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $a = "rootremote/internal/device" ascii
+        $b = "/api/agent/wallet-secrets" ascii
+        $c = "/api/agent/input-sessions" ascii
+        $d = "SealWalletBundle" ascii
+        $e = "wallet-harvest.dex" ascii
+    condition:
+        uint32(0) == 0x464c457f and 3 of them
 }

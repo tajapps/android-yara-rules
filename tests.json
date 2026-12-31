@@ -232,6 +232,24 @@
    "by_hand": 0,
    "ordinary_apps": 0
   },
+  "RootRemote_CveSuNew_native": {
+   "apps": 7,
+   "code_files": 0,
+   "by_hand": 1,
+   "ordinary_apps": 0
+  },
+  "RootRemote_agent_elf": {
+   "apps": 0,
+   "code_files": 0,
+   "by_hand": 7,
+   "ordinary_apps": 0
+  },
+  "RootRemote_bootstrap_dex": {
+   "apps": 7,
+   "code_files": 8,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "SURXRAT_dex": {
    "apps": 1,
    "code_files": 0,

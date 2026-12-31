@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-31
+- New: RootRemote, 3 rules: the first stage, the remote-control agent, and the CveSuNew root kit (CVE-2026-43284). Now 51 rules for 32 families and kits. They match all seven known apps and nothing else in our tests.
+
 ## 2026-12-30
 - New family: KoppelTap, an NFC card relay against bank customers in the Netherlands and Spain. 2 new rules, now 48 rules for 31 families and kits.
 
