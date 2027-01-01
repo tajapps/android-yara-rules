@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01, second release
+- New family: a repacked imToken wallet with a hidden plug-in that reads the recovery phrase from the screen. 2 new rules, now 55 rules for 34 families and kits. They match all 14 copies we have and nothing else in our tests.
+
 ## 2027-01-01
 - New family: NFCRelay, an NFC bank card relay that poses as GovCERT Austria and, in a version first described by [Jeroen Gui](https://jeroengui.be/blog/fake-ncsc-app-nfc-bank-card-relay/), as the Dutch NCSC. 2 new rules, now 53 rules for 33 families and kits.
 

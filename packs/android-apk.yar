@@ -1,6 +1,6 @@
 /*
   Rules that work on a normal APK (scan the APK and the files inside it)
-  38 rules, from https://github.com/tajapps/android-yara-rules
+  39 rules, from https://github.com/tajapps/android-yara-rules
   License: Detection Rule License (DRL) 1.1. Keep the "author" of a rule when you share it and when you show its matches.
   This file is generated. Edit the files in rules/ instead.
 */
@@ -280,6 +280,27 @@ rule EXNACE_fake_trading_app
         $d = "Lcom/exnace/notebook/MainActivity;" ascii
     condition:
         $dex at 0 and 2 of ($a, $b, $c, $d)
+}
+
+rule Fake_imToken_NPatch_apk
+{
+    meta:
+        id = "bf64b509-dea7-5831-9641-31d8aa158d45"
+        family = "Fake crypto wallet (imToken)"
+        kind = "wallet stealer"
+        layer = "apk"
+        description = "Repacked imToken wallet made with the tool NPatch: the APK carries the original wallet and the stealing plug-in com.sys.cleanhelper.tool as files"
+        author = "TAJ APPS"
+        date = "2027-01-01"
+        reference = "https://tajapps.com/research/fake-imtoken-npatch.html"
+        hash = "503bf832c0f470c78a69d91bbe55c665696bac86e5061ebaf5d0fa2cb00608a3"
+        license = "DRL 1.1"
+        license_url = "https://github.com/SigmaHQ/Detection-Rule-License"
+    strings:
+        $mod = "assets/npatch/modules/com.sys.cleanhelper.tool.apk" ascii
+        $org = "assets/npatch/origin.apk" ascii
+    condition:
+        uint32(0) == 0x04034b50 and all of them
 }
 
 rule India_AryanAppStore_dropper_apk

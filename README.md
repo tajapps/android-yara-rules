@@ -1,6 +1,6 @@
 # Android YARA rules
 
-Free, open source YARA rules for Android malware. 53 rules for 33 families and kits, written by hand from the code of real samples.
+Free, open source YARA rules for Android malware. 55 rules for 34 families and kits, written by hand from the code of real samples.
 
 ```console
 $ python3 tools/scan_apk.py b86fe935.apk
@@ -64,6 +64,8 @@ With plain YARA, choose the pack for what you have:
 | [DossierTap](rules/dossiertap/dossiertap.yar) | `DossierTap_NFC_relay_reader_dex` | files inside the APK | NFC relay | 1 app and 1 unpacked code file |
 | [ERMAC and Hook](rules/ermac-and-hook/ermac-and-hook.yar) | `ERMAC_Hook_dex` | files inside the APK | banking trojan | 1 app |
 | [EXNACE](rules/exnace/exnace.yar) | `EXNACE_fake_trading_app` | files inside the APK | fake app | 1 app |
+| [Fake crypto wallet (imToken)](rules/fake-crypto-wallet-imtoken/fake-crypto-wallet-imtoken.yar) | `Fake_imToken_seed_stealer_plugin_dex` | unpacked code | wallet stealer | 14 apps |
+| [Fake crypto wallet (imToken)](rules/fake-crypto-wallet-imtoken/fake-crypto-wallet-imtoken.yar) | `Fake_imToken_NPatch_apk` | APK file | wallet stealer | 14 apps |
 | [Fake ICICI and Axis card apps](rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar) | `India_AryanAppStore_dropper_apk` | APK file | dropper | 1 app |
 | [Fake ICICI and Axis card apps](rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar) | `India_AryanAppStore_dropper_code` | files inside the APK | dropper | 1 app |
 | [Fake ICICI and Axis card apps](rules/fake-icici-and-axis-card-apps/fake-icici-and-axis-card-apps.yar) | `India_Infotech_stealer_dex` | unpacked code | card stealer | 1 file that we unpacked by hand |

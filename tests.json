@@ -82,6 +82,18 @@
    "by_hand": 0,
    "ordinary_apps": 0
   },
+  "Fake_imToken_NPatch_apk": {
+   "apps": 14,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "Fake_imToken_seed_stealer_plugin_dex": {
+   "apps": 14,
+   "code_files": 0,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "Fake_mParivahan_dropper_loader_dex": {
    "apps": 0,
    "code_files": 7,
