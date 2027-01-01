@@ -1,6 +1,6 @@
 # Android YARA rules
 
-Free, open source YARA rules for Android malware. 51 rules for 32 families and kits, written by hand from the code of real samples.
+Free, open source YARA rules for Android malware. 53 rules for 33 families and kits, written by hand from the code of real samples.
 
 ```console
 $ python3 tools/scan_apk.py b86fe935.apk
@@ -84,6 +84,8 @@ With plain YARA, choose the pack for what you have:
 | [NetAxiom](rules/netaxiom/netaxiom.yar) | `NetAxiom_payload_dex` | unpacked code | RAT | 1 file that we unpacked by hand |
 | [NetAxiom](rules/netaxiom/netaxiom.yar) | `NetAxiom_payload_apk` | unpacked code | RAT | 1 file that we unpacked by hand |
 | [NetAxiom](rules/netaxiom/netaxiom.yar) | `VPN_installer_nativejavademo_dex` | unpacked code | shared installer | 1 unpacked code file |
+| [NFCRelay](rules/nfcrelay/nfcrelay.yar) | `NFCRelay_lezer_dex` | files inside the APK | NFC card relay | 1 app and 1 unpacked code file |
+| [NFCRelay](rules/nfcrelay/nfcrelay.yar) | `NFCRelay_config_dex` | files inside the APK | NFC card relay | 1 app and 1 unpacked code file |
 | [Oscorp (UBEL)](rules/oscorp-ubel/oscorp-ubel.yar) | `Oscorp_UBEL_dex` | files inside the APK | banking trojan | 1 app |
 | [RatHat](rules/rathat/rathat.yar) | `Packer_assets_i_loader_dex` | files inside the APK | shared packer | 455 apps and 151 unpacked code files |
 | [RatHat](rules/rathat/rathat.yar) | `RatHat_ShellAccWatcher_installer_dex` | files inside the APK | installer | 82 apps |

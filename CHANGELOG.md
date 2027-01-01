@@ -1,5 +1,8 @@
 # Changelog
 
+## 2027-01-01
+- New family: NFCRelay, an NFC bank card relay that poses as GovCERT Austria and, in a version first described by [Jeroen Gui](https://jeroengui.be/blog/fake-ncsc-app-nfc-bank-card-relay/), as the Dutch NCSC. 2 new rules, now 53 rules for 33 families and kits.
+
 ## 2026-12-31
 - New: RootRemote, 3 rules: the first stage, the remote-control agent, and the CveSuNew root kit (CVE-2026-43284). Now 51 rules for 32 families and kits. They match all seven known apps and nothing else in our tests.
 

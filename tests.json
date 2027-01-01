@@ -184,6 +184,18 @@
    "by_hand": 0,
    "ordinary_apps": 0
   },
+  "NFCRelay_config_dex": {
+   "apps": 1,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
+  "NFCRelay_lezer_dex": {
+   "apps": 1,
+   "code_files": 1,
+   "by_hand": 0,
+   "ordinary_apps": 0
+  },
   "NetAxiom_payload_apk": {
    "apps": 0,
    "code_files": 0,

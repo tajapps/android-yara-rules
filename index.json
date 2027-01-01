@@ -1,7 +1,7 @@
 {
  "license": "DRL 1.1",
  "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
- "count": 51,
+ "count": 53,
  "rules": [
   {
    "name": "Aberebot_dex",
@@ -706,6 +706,48 @@
    "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
    "test": {
     "apps": 0,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "NFCRelay_lezer_dex",
+   "file": "rules/nfcrelay/nfcrelay.yar",
+   "id": "847b7b2b-fcbf-57b1-8a3c-fead4cf607c0",
+   "family": "NFCRelay",
+   "kind": "NFC card relay",
+   "layer": "inside",
+   "description": "NFCRelay Android bank card relay (fake Dutch NCSC app described by Jeroen Gui on 24 December 2026, fake GovCERT Austria app): own Dutch log texts, class names and message words in classes.dex",
+   "author": "TAJ APPS",
+   "date": "2027-01-01",
+   "reference": "https://tajapps.com/research/nfcrelay-govcert.html",
+   "hash": "c7f194b57b024cf51bd1aeb317285aed4367f1ae38be0232dfcf03e45e0d4114",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
+    "code_files": 1,
+    "by_hand": 0,
+    "ordinary_apps": 0
+   }
+  },
+  {
+   "name": "NFCRelay_config_dex",
+   "file": "rules/nfcrelay/nfcrelay.yar",
+   "id": "d6429fcc-e048-5cd0-aacd-63f18cf46597",
+   "family": "NFCRelay",
+   "kind": "NFC card relay",
+   "layer": "inside",
+   "description": "NFCRelay Android bank card relay: names of the kit's hidden settings (server, ports, pair, app and server id) together with its own Dutch names, in classes.dex",
+   "author": "TAJ APPS",
+   "date": "2027-01-01",
+   "reference": "https://tajapps.com/research/nfcrelay-govcert.html",
+   "hash": "c7f194b57b024cf51bd1aeb317285aed4367f1ae38be0232dfcf03e45e0d4114",
+   "license": "DRL 1.1",
+   "license_url": "https://github.com/SigmaHQ/Detection-Rule-License",
+   "test": {
+    "apps": 1,
     "code_files": 1,
     "by_hand": 0,
     "ordinary_apps": 0
